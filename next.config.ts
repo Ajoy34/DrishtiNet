@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 /**
@@ -18,6 +19,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // GitHub Pages has no image optimiser. Keep source images small instead.
   images: { unoptimized: true },
+  // Unmatched URLs (e.g. a shop approved after the last build) get src/app/global-not-found.tsx,
+  // which GitHub Pages serves as 404.html.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {
@@ -28,4 +32,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Eye-health articles are MDX files in src/content/eye-health, imported by the article page.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

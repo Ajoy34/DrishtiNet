@@ -193,17 +193,41 @@ service cloud.firestore {
 
     // ── Applications and enquiries ─────────────────────────────────────
     // Anyone may apply. Signed-in applicants can read their own application; admin reviews.
-    // The full field list is tightened together with the form in Phase 2.
+    // Field list matches src/components/forms/shop-application-form.tsx.
     match /shopApplications/{applicationId} {
       allow read: if signedIn() && resource.data.get('applicantUid', null) == request.auth.uid;
-      allow create: if data().keys().size() <= 25
-        && data().status == 'pending'
-        && createdNow()
+      allow create: if hasFields(
+          ['shopName', 'ownerName', 'phone', 'address', 'division', 'district', 'services', 'status', 'createdAt'],
+          ['upazila', 'tradeLicenceNo', 'email', 'doctorArrangement', 'applicantUid'])
         && text(data().shopName, 2, 120)
         && text(data().ownerName, 2, 80)
         && bdMobile(data().phone)
-        && optionalSelf('applicantUid')
-        && !('reviewedBy' in data());
+        && text(data().address, 5, 300)
+        && text(data().division, 2, 40)
+        && text(data().district, 2, 40)
+        && optionalText('upazila', 60)
+        && data().services is list
+        && data().services.size() >= 1
+        && data().services.hasOnly(['prescription_glasses', 'fashion_frames', 'contact_lenses',
+                                    'eye_test', 'doctor_visit', 'kids_eyewear'])
+        && optionalText('tradeLicenceNo', 60)
+        && (!('email' in data()) || email(data().email))
+        && optionalText('doctorArrangement', 500)
+        && data().status == 'pending'
+        && createdNow()
+        && optionalSelf('applicantUid');
+    }
+    // Contact messages, device-pilot requests and host-a-camp requests. Admin reads them.
+    match /enquiries/{enquiryId} {
+      allow create: if hasFields(['topic', 'name', 'phone', 'message', 'createdAt'], ['email', 'org', 'area'])
+        && data().topic in ['contact', 'device_pilot', 'camp_host']
+        && text(data().name, 2, 80)
+        && bdMobile(data().phone)
+        && text(data().message, 10, 2000)
+        && (!('email' in data()) || email(data().email))
+        && optionalText('org', 120)
+        && optionalText('area', 120)
+        && createdNow();
     }
     // Funding enquiries: anyone may send one; only admin reads them (catch-all).
     match /fundingEnquiries/{enquiryId} {

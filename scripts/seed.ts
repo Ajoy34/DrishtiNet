@@ -103,12 +103,39 @@ const demoShops = [
 ] as const;
 
 async function removeDemoShops() {
-  const snap = await db.collection("shops").where("isDemo", "==", true).get();
-  for (const doc of snap.docs) {
-    await db.recursiveDelete(doc.ref);
-    console.log(`Deleted ${doc.id}`);
+  for (const name of ["shops", "camps"]) {
+    const snap = await db.collection(name).where("isDemo", "==", true).get();
+    for (const doc of snap.docs) {
+      await db.recursiveDelete(doc.ref);
+      console.log(`Deleted ${name}/${doc.id}`);
+    }
+    console.log(`Removed ${snap.size} demo ${name}.`);
   }
-  console.log(`Removed ${snap.size} demo shop(s).`);
+}
+
+/** One clearly-labelled DEMO camp so the camps page and registration form can be tested. */
+async function seedDemoCamp() {
+  const ref = db.doc("camps/demo-camp");
+  await db.recursiveDelete(ref);
+  await ref.set({
+    isDemo: true,
+    titleEn: "DEMO free eye camp (test only)",
+    titleBn: "ডেমো বিনামূল্যে চক্ষু শিবির (শুধু পরীক্ষার জন্য)",
+    date: inDays(10),
+    addressEn: "DEMO venue, Dhanmondi, Dhaka",
+    addressBn: "ডেমো স্থান, ধানমন্ডি, ঢাকা",
+    location: new GeoPoint(23.7465, 90.376),
+    partnerShopId: "demo-dhanmondi",
+    partner: "DEMO Dhanmondi Optical",
+    services: ["vision_test", "free_glasses", "referral"],
+    capacity: 50,
+    registeredCount: 0,
+    status: "upcoming",
+    results: null,
+    photos: [],
+    createdAt: FieldValue.serverTimestamp(),
+  });
+  console.log("camps/demo-camp");
 }
 
 async function seed() {
@@ -176,8 +203,10 @@ async function seed() {
     console.log(`shops/${shop.id}`);
   }
 
+  await seedDemoCamp();
+
   console.log(
-    "\nDone. Demo shops are marked isDemo: true — remove them with `npm run seed -- --remove-demo`.",
+    "\nDone. Demo shops and the demo camp are marked isDemo: true — remove them with `npm run seed -- --remove-demo`.",
   );
 }
 

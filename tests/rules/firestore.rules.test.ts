@@ -262,13 +262,38 @@ describe("private collections", () => {
       shopName: "Test Optical",
       ownerName: "Owner",
       phone: "+8801912345678",
+      address: "12 Road, Mirpur",
+      division: "dhaka",
+      district: "dhaka",
+      services: ["prescription_glasses", "eye_test"],
       status: "pending",
       createdAt: serverTimestamp(),
     };
     await assertSucceeds(setDoc(doc(anon(), "shopApplications/s1"), application));
+    await assertSucceeds(
+      setDoc(doc(anon(), "shopApplications/s1b"), { ...application, tradeLicenceNo: "TL-1", email: "o@example.com" }),
+    );
     await assertFails(setDoc(doc(anon(), "shopApplications/s2"), { ...application, status: "approved" }));
     await assertFails(setDoc(doc(anon(), "shopApplications/s3"), { ...application, reviewedBy: "me" }));
+    await assertFails(setDoc(doc(anon(), "shopApplications/s4"), { ...application, services: [] }));
+    await assertFails(setDoc(doc(anon(), "shopApplications/s5"), { ...application, services: ["surgery"] }));
     await assertFails(getDoc(doc(anon(), "shopApplications/s1")));
+  });
+
+  it("anyone can send a contact, pilot or camp-host enquiry; only admin reads", async () => {
+    const enquiry = {
+      topic: "camp_host",
+      name: "Head Teacher",
+      phone: "+8801512345678",
+      message: "Our school would like a free eye camp.",
+      area: "Savar",
+      createdAt: serverTimestamp(),
+    };
+    await assertSucceeds(setDoc(doc(anon(), "enquiries/e1"), enquiry));
+    await assertFails(setDoc(doc(anon(), "enquiries/e2"), { ...enquiry, topic: "spam" }));
+    await assertFails(setDoc(doc(anon(), "enquiries/e3"), { ...enquiry, message: "hi" }));
+    await assertFails(getDoc(doc(user(), "enquiries/e1")));
+    await assertSucceeds(getDoc(doc(admin(), "enquiries/e1")));
   });
 
   it("camps are public", async () => {

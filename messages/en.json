@@ -38,7 +38,28 @@
     "heroTitle": "Good eye care, close to home",
     "heroSubtitle": "Find a trusted eye shop near you, see when an eye doctor is visiting, and learn how to protect your eyes.",
     "ctaFindShop": "Find an eye shop near me",
-    "ctaListShop": "List your shop"
+    "ctaListShop": "List your shop",
+    "searchTitle": "Find an eye shop",
+    "searchDistrict": "District",
+    "searchService": "Service",
+    "anyDistrict": "Any district",
+    "anyService": "Any service",
+    "searchButton": "Search",
+    "statShops": "Partner shops",
+    "statDistricts": "Districts covered",
+    "statCamps": "Free eye camps held",
+    "statsLabel": "Our network in numbers",
+    "nextCamp": "Next free eye camp",
+    "latestArticles": "Learn about eye health",
+    "researchTitle": "Our research: BD Eye-Doc",
+    "researchBody": "Computer vision and conversational AI for eye disease screening in Bangladesh, published at IEEE QPAIN 2026.",
+    "researchCta": "Read about the paper",
+    "deviceTitle": "A low-cost eye-examination device",
+    "deviceBody": "We are building a research prototype for eye screening where there are few eye doctors. It is not yet approved for diagnosis.",
+    "deviceCta": "See the prototype",
+    "supportTitle": "Support our research",
+    "supportBody": "We are looking for partners and funding for the device, AI screening and free eye camps.",
+    "supportCta": "How you can help"
   },
   "footer": {
     "tagline": "A network of eye shops across Bangladesh.",
@@ -75,6 +96,468 @@
     "placeholderNotice": "Placeholder: this content will be replaced before launch.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "We could not find that page.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "error": "Could not load this. Please check your connection and try again.",
+    "retry": "Try again",
+    "demo": "DEMO",
+    "verified": "Verified partner",
+    "call": "Call",
+    "directions": "Directions",
+    "whatsapp": "WhatsApp",
+    "viewShop": "View shop",
+    "seeAll": "See all",
+    "learnMore": "Learn more",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "kmAway": "{km} km away",
+    "draft": "Draft",
+    "draftReview": "Draft text, awaiting review by an eye doctor.",
+    "free": "Free",
+    "photoPlaceholder": "Photo coming soon"
+  },
+  "days": {
+    "sat": "Saturday",
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "closed": "Closed"
+  },
+  "forms": {
+    "name": "Your name",
+    "phone": "Mobile number",
+    "phoneHint": "Bangladeshi number, for example 01712345678",
+    "email": "Email",
+    "org": "Organisation",
+    "area": "Area (upazila / union)",
+    "message": "Message",
+    "optional": "optional",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentTitle": "Thank you!",
+    "sendAnother": "Send another",
+    "failed": "Could not send. Please check your connection and try again.",
+    "nameInvalid": "Please enter your name (at least 2 letters).",
+    "phoneInvalid": "Please enter a valid Bangladeshi mobile number.",
+    "emailInvalid": "Please enter a valid email address.",
+    "messageShort": "Please write a little more (at least 10 characters).",
+    "required": "This field is required.",
+    "chooseOne": "Please choose at least one.",
+    "privacyNote": "We use these details only to reply to you. See our privacy policy."
+  },
+  "finder": {
+    "title": "Find an eye shop",
+    "intro": "Search partner shops by area and service, and see which shops have a visiting eye doctor.",
+    "useLocation": "Use my location",
+    "locating": "Finding you…",
+    "nearest": "Sorted by distance",
+    "locationDenied": "Location permission was not given. You can still search by area.",
+    "locationUnavailable": "Could not find your location. You can still search by area.",
+    "filters": "Filters",
+    "division": "Division",
+    "district": "District",
+    "upazila": "Upazila",
+    "all": "All",
+    "services": "Services",
+    "doctorThisWeek": "Doctor visiting this week",
+    "openNow": "Open now",
+    "clear": "Clear filters",
+    "showFilters": "Show filters",
+    "hideFilters": "Hide filters",
+    "showMap": "Map",
+    "showList": "List",
+    "results": "{count} shops",
+    "noMatch": "No shops match these filters. Try a wider area or fewer filters.",
+    "noShopsYet": "No partner shops are listed yet. Do you run an eye shop?",
+    "nextVisit": "Doctor visit: {date}",
+    "mapLabel": "Map of partner shops",
+    "loadingMap": "Loading map…"
+  },
+  "shop": {
+    "about": "About the shop",
+    "address": "Address",
+    "hours": "Opening hours",
+    "hoursUnknown": "The shop has not added its hours yet. Please call before visiting.",
+    "services": "Services",
+    "prices": "Price range",
+    "priceNote": "Prices are set by the shop and may change.",
+    "contact": "Contact",
+    "location": "Location",
+    "openInMaps": "Open in maps",
+    "visits": "Visiting doctor schedule",
+    "noVisits": "No upcoming doctor visits at this shop.",
+    "loadingVisits": "Loading the doctor schedule…",
+    "qualification": "Qualification",
+    "bmdc": "BMDC reg. no.",
+    "specialty": "Specialty",
+    "time": "Time",
+    "fee": "Fee",
+    "feeAsk": "Ask the shop",
+    "requestAppointment": "Request appointment",
+    "appointmentTitle": "Request an appointment",
+    "appointmentNote": "Note for the shop",
+    "appointmentNoteHint": "For example a preferred time. Please do not write medical details.",
+    "appointmentSent": "Your request was sent. The shop will call you to confirm.",
+    "notFound": "We could not find this shop. It may have moved or is no longer listed.",
+    "loading": "Loading the shop…",
+    "demoNotice": "This is a DEMO shop for testing. It is not a real business.",
+    "verifiedExplainer": "Checked and approved by the DrishtiNet team.",
+    "doctorDisclaimer": "Visiting doctors are independent practitioners. Check the BMDC number with the shop if you are unsure.",
+    "backToFinder": "Back to shop search"
+  },
+  "visits": {
+    "title": "Doctor visits",
+    "intro": "Upcoming eye doctor visits at partner shops across Bangladesh.",
+    "empty": "No doctor visits are scheduled yet.",
+    "atShop": "at {shop}",
+    "filterDistrict": "District"
+  },
+  "eyeHealth": {
+    "title": "Eye health",
+    "intro": "Simple, reliable information about looking after your eyes. Every article is reviewed by a qualified eye doctor before we publish it.",
+    "categories": {
+      "protection": "Eye protection",
+      "children": "Children's eyes",
+      "conditions": "Common conditions",
+      "contact-lenses": "Contact lens care",
+      "when-to-see-doctor": "When to see a doctor"
+    },
+    "author": "Written by",
+    "reviewedBy": "Medically reviewed by",
+    "lastReviewed": "Last reviewed",
+    "pending": "To be confirmed",
+    "notReviewed": "Not yet medically reviewed",
+    "disclaimer": "This is general information, not a diagnosis. Please see a qualified eye doctor.",
+    "back": "All articles",
+    "findShop": "Find an eye shop or a visiting doctor near you"
+  },
+  "treatments": {
+    "title": "Eye treatments",
+    "intro": "Plain-language information about advanced eye treatments, and where they are available in our network.",
+    "what": "What it is",
+    "whoFor": "Who it may be for",
+    "where": "Shops and clinics in our network offering this",
+    "noneYet": "No partner in our network offers this yet.",
+    "decideWithDoctor": "Only an eye doctor can tell you whether a treatment is right for you.",
+    "items": {
+      "cataract_surgery": {
+        "what": "A cataract is a clouding of the eye's natural lens. In cataract surgery the cloudy lens is removed and usually replaced with a clear artificial lens.",
+        "who": "People whose cataract makes everyday tasks such as reading, cooking or recognising faces difficult, after an eye doctor's examination."
+      },
+      "lasik": {
+        "what": "A laser procedure that reshapes the cornea (the clear front surface of the eye) to reduce the need for glasses or contact lenses.",
+        "who": "Adults with a stable glasses prescription whose eyes an eye surgeon has checked and found suitable. It is not suitable for everyone."
+      },
+      "glaucoma_management": {
+        "what": "Glaucoma damages the optic nerve, often without early symptoms. Treatment aims to lower the pressure in the eye with eye drops, laser or surgery, and needs regular follow-up.",
+        "who": "People diagnosed with glaucoma, or at risk of it, as advised by an eye doctor."
+      },
+      "retina_care": {
+        "what": "Diagnosis and treatment of problems at the back of the eye, such as diabetic eye disease or retinal detachment, using scans, laser, injections or surgery.",
+        "who": "People with diabetes, a sudden change in vision, or a retina problem found during an eye examination."
+      }
+    }
+  },
+  "research": {
+    "title": "Research",
+    "intro": "We study how technology can bring eye screening to people who live far from an eye doctor.",
+    "featured": "Featured paper",
+    "venue": "Conference",
+    "published": "Published in IEEE Xplore",
+    "doi": "DOI",
+    "authors": "Authors",
+    "authorsPending": "Author list to be added.",
+    "abstract": "Summary",
+    "abstractPending": "A plain-language summary of the paper will be added here. Until then, please read the paper on IEEE Xplore.",
+    "readOnIeee": "Read on IEEE Xplore",
+    "copyBibtex": "Copy BibTeX",
+    "copyApa": "Copy APA citation",
+    "copied": "Copied",
+    "citation": "Cite this paper",
+    "pipelineTitle": "How BD Eye-Doc works, in brief",
+    "pipeline": {
+      "image": "Eye image",
+      "cv": "Computer vision model",
+      "chat": "Conversational AI",
+      "result": "Screening result"
+    },
+    "pipelineNote": "Simplified overview. A detailed diagram from the paper will be added.",
+    "screeningNote": "Screening is not diagnosis: anyone flagged should see an eye doctor.",
+    "more": "Other publications",
+    "moreSoon": "More publications will be listed here."
+  },
+  "device": {
+    "label": "Research prototype. Not yet approved for clinical diagnosis.",
+    "title": "A low-cost eye-examination device",
+    "intro": "We are developing a simple, low-resource device to help screen eyes in rural areas.",
+    "problemTitle": "The problem",
+    "problemBody": "Most eye doctors in Bangladesh work in cities. Outside them, many people never have an eye examination, so treatable problems are often found late.",
+    "howTitle": "How it works",
+    "howBody": "Description coming soon. The team will add how the device works once the design is ready to share.",
+    "stageTitle": "Where we are now",
+    "stageBody": "The device is a research prototype. It is not a certified medical device and must not be used to diagnose anyone.",
+    "mediaTitle": "Photos and video",
+    "roadmapTitle": "Roadmap",
+    "roadmapNote": "Planned steps, to be confirmed by the team.",
+    "roadmap": {
+      "prototype": "Lab prototype",
+      "pilot": "Pilot screening with partners",
+      "validation": "Clinical validation study",
+      "approval": "Regulatory review"
+    },
+    "now": "Now",
+    "planned": "Planned",
+    "partnerTitle": "Partner with us or pilot the device",
+    "partnerBody": "Hospitals, NGOs, researchers and funders: tell us how you would like to work with us.",
+    "sent": "Thank you. We will contact you soon."
+  },
+  "camps": {
+    "title": "Free eye camps",
+    "intro": "We hold free eye camps with partner shops and doctors: vision tests, free glasses where possible, and referrals for treatment.",
+    "upcoming": "Upcoming camps",
+    "noUpcoming": "No camps are scheduled right now. Check back soon, or ask us to hold one in your area.",
+    "past": "Past camps",
+    "noPast": "Results and photos from our camps will appear here.",
+    "where": "Where",
+    "partner": "With",
+    "services": {
+      "vision_test": "Vision test",
+      "free_glasses": "Free glasses",
+      "referral": "Referral for treatment"
+    },
+    "seatsLeft": "{n} seats left",
+    "full": "Fully booked",
+    "register": "Register",
+    "registerTitle": "Register for this camp",
+    "ageGroup": "Age group",
+    "ages": {
+      "child": "Child (0–12)",
+      "teen": "Teenager (13–17)",
+      "adult": "Adult (18–59)",
+      "senior": "Older adult (60+)"
+    },
+    "registered": "You are registered. Please bring this phone with you on the day.",
+    "noSensitive": "We only ask for what we need. Never share your NID or medical records here.",
+    "results": {
+      "screened": "People screened",
+      "glassesGiven": "Glasses given",
+      "referrals": "Referred for treatment"
+    },
+    "viewMap": "View on map",
+    "hostTitle": "Host a camp in your area",
+    "hostBody": "Schools, NGOs and union parishads can ask us to hold a free eye camp. Tell us about your area.",
+    "hostSent": "Thank you. We will contact you to plan the camp."
+  },
+  "support": {
+    "title": "Support our research",
+    "intro": "We are seeking funding and partners for research and development: the low-cost device, AI screening and free eye camps.",
+    "usesTitle": "Ways to support",
+    "uses": {
+      "camp": {
+        "title": "Sponsor a camp",
+        "body": "Cover the cost of a free eye camp in a district that needs one."
+      },
+      "device": {
+        "title": "Sponsor device units",
+        "body": "Help build prototype units for pilot screening with partners."
+      },
+      "research": {
+        "title": "Research grant partner",
+        "body": "Fund research on AI eye screening for Bangladesh."
+      }
+    },
+    "formTitle": "Funding or partnership enquiry",
+    "amount": "Approximate amount",
+    "amounts": {
+      "under1": "Under ৳1 lakh",
+      "1to5": "৳1–5 lakh",
+      "5to20": "৳5–20 lakh",
+      "over20": "Over ৳20 lakh",
+      "inKind": "In-kind support",
+      "notSure": "Not sure yet"
+    },
+    "noPayment": "We do not take payments on this website. Send an enquiry and our team will reply.",
+    "sent": "Thank you for your interest. Our team will reply by email.",
+    "transparencyTitle": "Transparency",
+    "transparencyBody": "We will publish how funds are used: what was spent on camps, devices and research, and what came of it.",
+    "reportsPending": "Reports will be published here.",
+    "contactTitle": "Talk to us directly"
+  },
+  "partner": {
+    "title": "List your shop on DrishtiNet",
+    "intro": "Join a network of eye shops across Bangladesh. Reach more customers, show your visiting-doctor schedule, and buy frames, lenses and equipment from us.",
+    "benefitsTitle": "What you get",
+    "benefits": {
+      "listing": {
+        "title": "A listing on the network",
+        "body": "Your own shop page with photos, hours, services and prices."
+      },
+      "customers": {
+        "title": "More customers",
+        "body": "People find you through search and the map."
+      },
+      "verified": {
+        "title": "Verified badge",
+        "body": "Shops we have checked get a verified-partner badge."
+      },
+      "doctor": {
+        "title": "Doctor-visit scheduling",
+        "body": "Publish visiting-doctor days and receive appointment requests."
+      },
+      "supply": {
+        "title": "Supplies from us",
+        "body": "Order frames, lenses and equipment from the DrishtiNet catalogue."
+      },
+      "camps": {
+        "title": "Free camps",
+        "body": "Join our free eye camps as the local partner."
+      }
+    },
+    "modelTitle": "How the partnership works",
+    "models": {
+      "commission": "No fee to join. DrishtiNet works on commission: the rate and what it applies to are set out in the partner agreement.",
+      "free": "Listing is free.",
+      "monthly_fee": "A small monthly fee, set out in the partner agreement.",
+      "undecided": "Details of the partnership model will be announced soon."
+    },
+    "ratePending": "Commission rate: to be announced.",
+    "stepsTitle": "How to join",
+    "steps": {
+      "apply": "Send the application form",
+      "review": "Our team checks your details and may visit",
+      "approved": "Once approved, you get your dashboard login"
+    },
+    "applyCta": "Apply now"
+  },
+  "apply": {
+    "title": "Apply to list your shop",
+    "intro": "Fill in the form. Our team will review it and call you.",
+    "shopName": "Shop name",
+    "ownerName": "Owner's name",
+    "tradeLicence": "Trade licence number",
+    "tradeLicenceHint": "Kept private: only our team sees it.",
+    "address": "Shop address",
+    "services": "Services you offer",
+    "doctor": "Existing doctor arrangement",
+    "doctorHint": "For example: an eye doctor visits every Friday.",
+    "photosNote": "We will ask for shop photos after your application is approved.",
+    "submit": "Send application",
+    "sent": "Application received. Our team will review it and call you.",
+    "chooseDistrict": "Choose a district",
+    "chooseDivision": "Choose a division"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions, ideas or partnership? We would like to hear from you.",
+    "details": "Our details",
+    "formTitle": "Send us a message",
+    "sent": "Thank you. We will reply soon.",
+    "medicalNote": "We cannot give medical advice by message. For eye problems, please see an eye doctor."
+  },
+  "about": {
+    "title": "About DrishtiNet",
+    "intro": "DrishtiNet connects eye shops across Bangladesh, so that good eye care is easier to find wherever you live.",
+    "whatTitle": "What we do",
+    "what": {
+      "network": "Build a network of trusted eye shops, with visiting-doctor schedules.",
+      "learn": "Share simple, doctor-reviewed information about eye health.",
+      "camps": "Hold free eye camps with local partners.",
+      "research": "Research low-cost screening: BD Eye-Doc and our device prototype.",
+      "supply": "Supply partner shops with frames, lenses and equipment."
+    },
+    "teamTitle": "Our team",
+    "teamPending": "Team profiles will be added here."
+  },
+  "legal": {
+    "draftNotice": "Draft: to be reviewed by a lawyer before launch.",
+    "lastUpdated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "How DrishtiNet collects and uses personal information.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "Only what you type into our forms (for example your name, mobile number, area, and a short note), and, if you sign in, your phone number or Google account email. We do not ask for your NID or medical records."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To pass appointment requests to the shop you chose, to register you for a camp, and to reply to your enquiry."
+        },
+        {
+          "h": "Who can see it",
+          "p": "An appointment request is seen by that shop and our team. Camp registrations and enquiries are seen only by our team. We do not sell your information."
+        },
+        {
+          "h": "Where it is stored",
+          "p": "We use Google Firebase. Data may be stored on servers outside Bangladesh."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "[TO BE DECIDED] We keep form submissions only as long as needed and delete them after that period."
+        },
+        {
+          "h": "Your choices",
+          "p": "Contact us to see, correct or delete the information you gave us."
+        },
+        {
+          "h": "Storage on your device",
+          "p": "We remember your language, text size and contrast choices, and keep you signed in, using your browser's storage. We do not use advertising trackers."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "The rules for using DrishtiNet, for visitors and partner shops.",
+      "sections": [
+        {
+          "h": "Using the site",
+          "p": "You may use DrishtiNet to find eye shops, learn about eye health and contact us. Please give true information in forms."
+        },
+        {
+          "h": "Shop information",
+          "p": "Shop details, prices and doctor schedules are entered by the shops. We check partner shops, but we cannot guarantee every detail is up to date."
+        },
+        {
+          "h": "Partner shops",
+          "p": "Partner shops agree to keep their information accurate, to list only qualified doctors with valid BMDC registration, and to the commission terms in the partner agreement [AGREEMENT TO BE DRAFTED]."
+        },
+        {
+          "h": "Medical information",
+          "p": "Nothing on this site is a diagnosis or treatment plan. See our medical disclaimer."
+        },
+        {
+          "h": "Changes",
+          "p": "We may update these terms. The date at the top shows the latest version."
+        },
+        {
+          "h": "Law",
+          "p": "These terms are governed by the laws of Bangladesh."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medical disclaimer",
+      "intro": "Please read this before using health information on DrishtiNet.",
+      "sections": [
+        {
+          "h": "General information only",
+          "p": "Articles and treatment pages give general information. They are not a diagnosis and do not replace an examination by a qualified eye doctor."
+        },
+        {
+          "h": "Emergencies",
+          "p": "Sudden loss of vision, a serious eye injury, chemicals in the eye or severe pain need urgent care: go to the nearest hospital straight away."
+        },
+        {
+          "h": "Visiting doctors",
+          "p": "Doctors listed at partner shops are independent practitioners responsible for their own care. DrishtiNet does not provide medical treatment."
+        },
+        {
+          "h": "Research and the device",
+          "p": "BD Eye-Doc and our eye-examination device are research work. The device is a prototype, not approved for clinical diagnosis."
+        }
+      ]
+    }
   }
 }

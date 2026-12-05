@@ -6,7 +6,7 @@ Bangladesh eye-care network. Repo: github.com/Ajoy34/DrishtiNet · Live: https:/
 · Firebase project: `drishtinet`.
 
 The full product spec is in [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md). Read it before starting a phase.
-Build in phases (§8) and stop for review after each. Current status: **Phase 1 (Foundation) done.**
+Build in phases (§8) and stop for review after each. Current status: **Phase 2 (public site) done.** Next: Phase 3 dashboards.
 
 ## Hard rules (from spec §9)
 - Never invent statistics, testimonials, doctor names, partner shops or camp results. Use clearly-labelled placeholders.
@@ -28,6 +28,18 @@ Build in phases (§8) and stop for review after each. Current status: **Phase 1 
   but the router asks for flat names; without it client-side navigation shows an empty page.
 - Deploy: `.github/workflows/deploy.yml` on push to `main` (also runs the rule tests with Java 21).
 - Public Firebase web config for production is in `.env.production` (committed; public values only).
+
+## Phase 2 layout (public site)
+- Pages: `src/app/[lang]/…` (home, find-a-shop, shops/[slug], shop (browser fallback), doctor-visits, eye-health,
+  treatments, research, device, eye-camps, support-us, partner, partner/apply, about, contact, legal pages).
+- Data: `src/lib/data/build-time.ts` (Firestore REST at build, public data only, never fails the build) and
+  `src/lib/data/client.ts` (browser; import it lazily with `await import(...)`). `normalise.ts` turns both into
+  the shapes in `types.ts`. Form writes are in `client.ts` and must match `firestore.rules` field lists exactly.
+- Shop pages: static for shops approved at build time; newer ones use `/shop/?s=<slug>`. `global-not-found.tsx`
+  (GitHub Pages 404.html) redirects `/<lang>/shops/<slug>/` there. A nightly CI build adds the static pages.
+- Content in the repo: articles `src/content/eye-health/*.mdx` + `index.ts` (all drafts until a doctor reviews;
+  drafts are noindex and left out of the sitemap), publications `src/content/publications.ts`.
+- Strings were added with `scripts/i18n/phase2_part*.py` + `merge.py`; edit `messages/*.json` directly from now on.
 
 ## Stack facts that differ from the spec or from older Next.js
 - **Next.js 16.5.** Read `node_modules/next/dist/docs/` before using an API you have not checked.

@@ -107,3 +107,27 @@ html[data-text-size="xl"] { font-size: 125%; }
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
+
+/* Map markers (src/components/shops/shop-map.tsx). */
+.dn-pin {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--primary);
+  border: 3px solid white;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.dn-you {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--cta);
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--cta), transparent 60%);
+}
+.leaflet-container {
+  font: inherit;
+}

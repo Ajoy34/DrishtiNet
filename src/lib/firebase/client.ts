@@ -19,8 +19,19 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+const appCheckSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY;
+
 export function getFirebaseApp(): FirebaseApp {
-  return getApps().length ? getApp() : initializeApp(firebaseConfig);
+  if (getApps().length) return getApp();
+  const app = initializeApp(firebaseConfig);
+  // App Check proves requests come from this site (blocks scripted spam on the public forms).
+  // Loaded lazily and only when a site key is configured; the emulators do not need it.
+  if (appCheckSiteKey && !useEmulators && typeof window !== "undefined") {
+    void import("firebase/app-check").then(({ initializeAppCheck, ReCaptchaV3Provider }) =>
+      initializeAppCheck(app, { provider: new ReCaptchaV3Provider(appCheckSiteKey), isTokenAutoRefreshEnabled: true }),
+    );
+  }
+  return app;
 }
 
 let auth: Auth | undefined;

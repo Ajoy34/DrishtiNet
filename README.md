@@ -53,8 +53,9 @@ npm run test:rules   # security-rule tests (starts the emulators, Java 21+)
    `apiKey`, `messagingSenderId` and `appId` into [.env.production](.env.production) (public values).
 3. **Authentication → Sign-in method:** enable Phone and Google.
    **Authentication → Settings → Authorized domains:** add `ajoy34.github.io`.
-4. **Firestore + Storage:** create them, then deploy the rules and indexes:
-   `npx firebase login` and `npx firebase deploy --only firestore:rules,firestore:indexes,storage`
+4. **Firestore:** create the database, then deploy the rules and indexes:
+   `npx firebase login` and `npx firebase deploy --only firestore:rules,firestore:indexes`
+   **Storage** (shop photos, camp galleries) needs the Blaze plan for new projects; deploy `storage` once it exists.
 5. **App Check:** register the web app with reCAPTCHA v3, put the site key in `.env.production`,
    and enforce App Check for Firestore before the public forms go live (Phase 2).
 6. Demo shops are only seeded into the emulator. Never seed them into `drishtinet`.

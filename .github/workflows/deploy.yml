@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Nightly rebuild (02:30 Bangladesh time) so shops approved during the day get their own
+  # static page. Until then they open at /shop/?s=<slug>, rendered in the browser.
+  schedule:
+    - cron: "30 20 * * *"
 
 permissions:
   contents: read
