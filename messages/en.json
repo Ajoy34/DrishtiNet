@@ -90,7 +90,8 @@
     "tooManyRequests": "Too many tries. Please wait a few minutes and try again.",
     "genericError": "Something went wrong. Please try again.",
     "signedInAs": "Signed in as {name}",
-    "continue": "Continue"
+    "continue": "Continue",
+    "phoneUnavailable": "Phone sign-in is not switched on yet. Please continue with Google."
   },
   "common": {
     "loading": "Loading…",

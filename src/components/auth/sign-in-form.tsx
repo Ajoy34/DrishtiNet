@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   GoogleAuthProvider,
+  getRedirectResult,
   RecaptchaVerifier,
   signInWithPhoneNumber,
   signInWithPopup,
+  signInWithRedirect,
   type ConfirmationResult,
   type User,
 } from "firebase/auth";
@@ -37,8 +39,12 @@ function errorMessage(err: unknown, t: Strings): string | null {
     case "auth/too-many-requests":
     case "auth/quota-exceeded":
       return t.tooManyRequests;
+    case "auth/operation-not-allowed":
+    case "auth/billing-not-enabled":
+      return t.phoneUnavailable;
     default:
-      return t.genericError;
+      // Show the code so a failed sign-in can be diagnosed from a screenshot.
+      return `${t.genericError} (${code || (err instanceof Error ? err.message : "unknown")})`;
   }
 }
 
@@ -110,13 +116,30 @@ export function SignInForm({ locale, t }: { locale: Locale; t: Strings }) {
     }
   }
 
+  // Coming back from the redirect fallback below.
+  useEffect(() => {
+    getRedirectResult(getClientAuth())
+      .then((result) => (result ? finish(result.user) : undefined))
+      .catch((err) => setError(errorMessage(err, t)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
+  }, []);
+
   async function signInWithGoogle() {
     setError(null);
     setBusy("google");
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     try {
-      const credential = await signInWithPopup(getClientAuth(), new GoogleAuthProvider());
+      const credential = await signInWithPopup(getClientAuth(), provider);
       await finish(credential.user);
     } catch (err) {
+      const code = typeof err === "object" && err && "code" in err ? String(err.code) : "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        // Pop-ups blocked (common on phones): use a full-page redirect instead.
+        await signInWithRedirect(getClientAuth(), provider).catch((e) => setError(errorMessage(e, t)));
+        return;
+      }
+      console.error(err);
       setError(errorMessage(err, t));
       setBusy(null);
     }
