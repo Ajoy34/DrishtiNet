@@ -6,7 +6,7 @@ Bangladesh eye-care network. Repo: github.com/Ajoy34/DrishtiNet · Live: https:/
 · Firebase project: `drishtinet`.
 
 The full product spec is in [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md). Read it before starting a phase.
-Build in phases (§8) and stop for review after each. Current status: **Phase 2 (public site) done.** Next: Phase 3 dashboards.
+Build in phases (§8) and stop for review after each. Current status: **Phase 3 (dashboards) done and tested live.** Next: Phase 4 supply store.
 
 ## Hard rules (from spec §9)
 - Never invent statistics, testimonials, doctor names, partner shops or camp results. Use clearly-labelled placeholders.
@@ -55,7 +55,13 @@ Build in phases (§8) and stop for review after each. Current status: **Phase 2 
 - **Auth is client-side only.** Firebase Auth persists the session; `src/lib/auth/client-session.ts` keeps a
   localStorage hint so the Auth SDK loads only for people who signed in on that device. First sign-in creates
   `users/{uid}` (rules allow role "user" only). Dashboards (Phase 3) guard in the browser; rules enforce.
-- Roles live in the Auth custom claim `role`; `users/{uid}.role` mirrors it for display only. Change with `npm run set-role`.
+- Roles: the Auth custom claim `role` if set, else `users/{uid}.role` (Spark plan: no Cloud Functions to set
+  claims). Only admins change `users/{uid}.role` (Admin → Users). The first admin was made by editing that field in
+  the Firebase console. Approving an application gives the applicant `shop_owner` but never downgrades an admin.
+- Owner dashboard `/dashboard/shop`, admin `/dashboard/admin` (client-rendered; `RequireRole` only decides what to
+  show — firestore.rules is the protection). Dashboard data: `src/lib/data/dashboard.ts`.
+- Deploying rules: no `firebase login` on this machine; rules were published by pasting `firestore.rules` into the
+  console Rules editor. Do that after every rules change (CI tests them first).
 - Stats counters, `status`, `verified`, `slug`, `nextDoctorVisit` are admin-only fields.
 - The trade licence number is kept in `shops/{id}/private/details`, not on the public shop doc.
 - Upazila lists are empty until imported from a verified source (`npm run import:upazilas`).
