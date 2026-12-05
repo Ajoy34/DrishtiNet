@@ -1,6 +1,20 @@
 import { Notice } from "@/components/site/notice";
 import { PageBody, PageHeader, SectionTitle } from "@/components/site/page-header";
-import { brandPrices, lensDesigns, lensFeatures, lensMaterials, lensPrices, PRICES_CHECKED, priceSources, type LensKind } from "@/content/glasses";
+import { PrescriptionReader } from "@/components/guides/prescription-reader";
+import {
+  brandPrices,
+  fittingSteps,
+  lensDesigns,
+  lensFeatures,
+  lensMaterials,
+  lensPrices,
+  PRICES_CHECKED,
+  priceSources,
+  rxTerms,
+  sampleRx,
+  useCases,
+  type LensKind,
+} from "@/content/glasses";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
@@ -53,20 +67,134 @@ export default async function GlassesGuidePage() {
           <p className="text-xs">{t.guides.draft}</p>
         </Notice>
 
-        <section aria-labelledby="designs">
+        <nav aria-labelledby="toc" className="rounded-xl border bg-muted/50 p-4">
+          <h2 id="toc" className="mb-2 text-sm font-semibold">
+            {g.contents}
+          </h2>
+          <ol className="grid list-decimal gap-1 pl-5 text-sm sm:grid-cols-2">
+            {[
+              ["use", g.useTitle],
+              ["rx", g.rxTitle],
+              ["fit", g.fitTitle],
+              ["designs", g.designs],
+              ["materials", g.materials],
+              ["features", g.features],
+              ["prices", g.pricesTitle],
+            ].map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="text-primary underline underline-offset-4">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <section aria-labelledby="use" className="scroll-mt-20">
+          <SectionTitle id="use">{g.useTitle}</SectionTitle>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {useCases.map((u) => (
+              <li key={u.id} className="space-y-2 rounded-xl border bg-card p-5 shadow-sm">
+                <h3 className="text-lg font-semibold">{u.who[locale]}</h3>
+                <p className="text-sm">
+                  <span className="font-semibold text-primary">{g.useNeed}: </span>
+                  {u.need[locale]}
+                </p>
+                <p className="text-sm">
+                  <span className="font-semibold text-primary">{g.useSuggest}: </span>
+                  {u.suggest[locale]}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">{g.useNote}</p>
+        </section>
+
+        <section aria-labelledby="rx" className="scroll-mt-20 space-y-5">
+          <SectionTitle id="rx">{g.rxTitle}</SectionTitle>
+          <p>{g.rxIntro}</p>
+          <p className="rounded-xl border-l-4 border-primary bg-secondary p-4 font-medium">{g.minusPlus}</p>
+
+          <div>
+            <h3 className="mb-2 font-semibold">{g.sampleTitle}</h3>
+            <div className="overflow-x-auto rounded-xl border">
+              <table className="w-full min-w-[480px] text-center text-sm" lang="en">
+                <thead className="bg-muted">
+                  <tr>
+                    <th className="p-2">{g.eye}</th>
+                    <th className="p-2">SPH</th>
+                    <th className="p-2">CYL</th>
+                    <th className="p-2">AXIS</th>
+                    <th className="p-2">ADD</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {(["re", "le"] as const).map((eye) => (
+                    <tr key={eye}>
+                      <th scope="row" className="p-2">{eye === "re" ? "RE (OD)" : "LE (OS)"}</th>
+                      <td className="p-2">{sampleRx[eye].sph}</td>
+                      <td className="p-2">{sampleRx[eye].cyl || "—"}</td>
+                      <td className="p-2">{sampleRx[eye].axis || "—"}</td>
+                      <td className="p-2">{sampleRx[eye].add || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground" lang="en">PD {sampleRx.pd}</p>
+          </div>
+
+          <ul className="space-y-3">
+            {rxTerms.map((r) => (
+              <li key={r.term} className="grid gap-2 rounded-xl border bg-card p-4 md:grid-cols-[160px_1fr]">
+                <div>
+                  <p className="font-mono text-lg font-bold text-primary" lang="en">
+                    {r.term}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{r.aka[locale]}</p>
+                </div>
+                <div className="space-y-1">
+                  <p>{r.meaning[locale]}</p>
+                  <p className="text-sm text-muted-foreground">
+                    <span className="font-semibold">{g.example}: </span>
+                    {r.example[locale]}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <PrescriptionReader locale={locale} t={t.rx} cols={{ sph: "SPH", cyl: "CYL", axis: "AXIS", add: "ADD" }} />
+        </section>
+
+        <section aria-labelledby="fit" className="scroll-mt-20">
+          <SectionTitle id="fit">{g.fitTitle}</SectionTitle>
+          <ol className="space-y-3">
+            {fittingSteps.map((step, i) => (
+              <li key={step.en} className="flex items-start gap-3 rounded-xl border bg-card p-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">
+                  {localDigits(String(i + 1), locale)}
+                </span>
+                <span className="pt-1">{step[locale]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="designs" className="scroll-mt-20">
           <SectionTitle id="designs">{g.designs}</SectionTitle>
           <KindList items={lensDesigns} locale={locale} />
         </section>
-        <section aria-labelledby="materials">
+        <section aria-labelledby="materials" className="scroll-mt-20">
           <SectionTitle id="materials">{g.materials}</SectionTitle>
           <KindList items={lensMaterials} locale={locale} />
         </section>
-        <section aria-labelledby="features">
+        <section aria-labelledby="features" className="scroll-mt-20">
           <SectionTitle id="features">{g.features}</SectionTitle>
           <KindList items={lensFeatures} locale={locale} />
         </section>
 
-        <section aria-labelledby="prices" className="space-y-4">
+        <section aria-labelledby="prices" className="scroll-mt-20 space-y-4">
           <SectionTitle id="prices">{g.pricesTitle}</SectionTitle>
           <Notice variant="warning">{fill(g.pricesNote, { date: formatDate(Date.parse(PRICES_CHECKED), locale, false) })}</Notice>
           <div className="overflow-x-auto rounded-xl border">

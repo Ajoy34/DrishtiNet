@@ -132,3 +132,162 @@ export const priceSources: { name: string; url: string }[] = [
   { name: "Optical Express — Essilor", url: "https://opticalexpress.com.bd/product-tag/essilor/" },
   { name: "Dhaka Optical Pavilion — ZEISS lenses (listing may be older)", url: "https://dhakaopticalpavilion.com/product-tag/zeiss-lens/" },
 ];
+
+// ── Which glasses for whom ─────────────────────────────────────────────────
+
+export type UseCase = { id: string; who: Bilingual; need: Bilingual; suggest: Bilingual };
+
+/** General suggestions by person and daily use. The final choice is made with the shop or doctor. */
+export const useCases: UseCase[] = [
+  {
+    id: "students",
+    who: { en: "Students and children", bn: "শিক্ষার্থী ও শিশু" },
+    need: { en: "Clear board and book, glasses that survive play and drops.", bn: "বোর্ড ও বই পরিষ্কার দেখা, খেলাধুলায় সহজে না ভাঙা।" },
+    suggest: {
+      en: "Single vision in polycarbonate (hard to break), a flexible frame with a good fit behind the ears. Re-check every year: children's power often changes.",
+      bn: "পলিকার্বোনেট (সহজে ভাঙে না) সিঙ্গেল ভিশন লেন্স, কানের পেছনে ভালোভাবে বসে এমন নমনীয় ফ্রেম। প্রতি বছর আবার পরীক্ষা: শিশুদের পাওয়ার প্রায়ই বদলায়।",
+    },
+  },
+  {
+    id: "screen",
+    who: { en: "Office and screen workers", bn: "অফিস ও স্ক্রিনে কাজ করেন যারা" },
+    need: { en: "Comfortable sight at computer distance for many hours.", bn: "দীর্ঘ সময় কম্পিউটারের দূরত্বে আরামে দেখা।" },
+    suggest: {
+      en: "Single vision with anti-reflective coating; blue-cut if you find it more comfortable. Over 40, ask about office (computer) lenses. Take regular screen breaks either way.",
+      bn: "অ্যান্টি-রিফ্লেকটিভ কোটিংসহ সিঙ্গেল ভিশন; আরাম পেলে ব্লু কাট। ৪০-এর বেশি হলে অফিস (কম্পিউটার) লেন্স সম্পর্কে জিজ্ঞেস করুন। যেকোনো ক্ষেত্রে স্ক্রিন থেকে নিয়মিত বিরতি নিন।",
+    },
+  },
+  {
+    id: "drivers",
+    who: { en: "Drivers and riders", bn: "গাড়ি ও মোটরসাইকেল চালক" },
+    need: { en: "Sharp distance vision, less glare from headlights and sun.", bn: "দূরের জিনিস পরিষ্কার দেখা, হেডলাইট ও রোদের ঝলক কম।" },
+    suggest: {
+      en: "Single vision (or progressive over 40) with anti-reflective coating; polarised sunglasses with your power for daytime. Photochromic lenses do not darken much behind a car windscreen.",
+      bn: "অ্যান্টি-রিফ্লেকটিভ কোটিংসহ সিঙ্গেল ভিশন (৪০-এর বেশি হলে প্রগ্রেসিভ); দিনের জন্য পাওয়ারসহ পোলারাইজড সানগ্লাস। গাড়ির কাচের ভেতরে ফটোক্রোমিক লেন্স খুব একটা কালো হয় না।",
+    },
+  },
+  {
+    id: "outdoor",
+    who: { en: "Outdoor workers and farmers", bn: "বাইরে কাজ করেন যারা ও কৃষক" },
+    need: { en: "Protection from strong sun, dust and wind.", bn: "কড়া রোদ, ধুলা ও বাতাস থেকে সুরক্ষা।" },
+    suggest: {
+      en: "Photochromic or tinted lenses with UV protection, in a sturdy frame that wraps a little around the eyes. Safety glasses for grinding, welding or chemicals.",
+      bn: "ইউভি সুরক্ষাসহ ফটোক্রোমিক বা টিন্টেড লেন্স, চোখের চারপাশ কিছুটা ঢেকে রাখে এমন মজবুত ফ্রেম। ঘষামাজা, ঝালাই বা রাসায়নিকের কাজে সেফটি গ্লাস।",
+    },
+  },
+  {
+    id: "readers",
+    who: { en: "Over 40, trouble reading small print", bn: "৪০-এর বেশি, ছোট লেখা পড়তে অসুবিধা" },
+    need: { en: "Near vision for phone, newspaper, sewing.", bn: "মোবাইল, পত্রিকা, সেলাইয়ের মতো কাছের কাজ।" },
+    suggest: {
+      en: "Reading glasses if you see well far away. If you also need distance power: bifocal (lower cost, visible line) or progressive (no line, needs a few days to get used to).",
+      bn: "দূরে ভালো দেখলে রিডিং গ্লাস। দূরের পাওয়ারও লাগলে: বাইফোকাল (কম খরচ, রেখা দেখা যায়) অথবা প্রগ্রেসিভ (রেখা নেই, অভ্যস্ত হতে কয়েক দিন লাগে)।",
+    },
+  },
+  {
+    id: "high-power",
+    who: { en: "High power (about ±4.00 or more)", bn: "বেশি পাওয়ার (প্রায় ±৪.০০ বা তার বেশি)" },
+    need: { en: "Thinner, lighter lenses that look better.", bn: "পাতলা, হালকা ও দেখতে ভালো লেন্স।" },
+    suggest: {
+      en: "High-index lenses (1.67 or 1.74) with anti-reflective coating, in a smaller frame: smaller lenses mean thinner edges.",
+      bn: "অ্যান্টি-রিফ্লেকটিভ কোটিংসহ হাই-ইনডেক্স লেন্স (১.৬৭ বা ১.৭৪), ছোট ফ্রেমে: লেন্স ছোট হলে কিনারা পাতলা হয়।",
+    },
+  },
+  {
+    id: "sports",
+    who: { en: "Sports and active work", bn: "খেলাধুলা ও পরিশ্রমের কাজ" },
+    need: { en: "Glasses that stay on and do not shatter.", bn: "চোখে ঠিকমতো থাকে এবং ভেঙে যায় না।" },
+    suggest: {
+      en: "Polycarbonate lenses in a wrap or sports frame with a strap, or ask an eye doctor whether contact lenses suit you.",
+      bn: "স্ট্র্যাপসহ র‍্যাপ বা স্পোর্টস ফ্রেমে পলিকার্বোনেট লেন্স, অথবা কন্টাক্ট লেন্স উপযুক্ত কিনা চক্ষু চিকিৎসককে জিজ্ঞেস করুন।",
+    },
+  },
+];
+
+// ── Reading a prescription ─────────────────────────────────────────────────
+
+export type RxTerm = { term: string; aka: Bilingual; meaning: Bilingual; example: Bilingual };
+
+export const rxTerms: RxTerm[] = [
+  {
+    term: "RE / LE (OD / OS)",
+    aka: { en: "Right eye / left eye", bn: "ডান চোখ / বাম চোখ" },
+    meaning: {
+      en: "Each eye has its own line. OD (oculus dexter) is the right eye and OS (oculus sinister) the left; OU means both.",
+      bn: "প্রতিটি চোখের আলাদা লাইন থাকে। OD মানে ডান চোখ, OS মানে বাম চোখ; OU মানে দুই চোখ।",
+    },
+    example: { en: "Two eyes often have different powers: that is normal.", bn: "দুই চোখে ভিন্ন পাওয়ার থাকা স্বাভাবিক।" },
+  },
+  {
+    term: "SPH",
+    aka: { en: "Sphere: the main power", bn: "স্ফিয়ার: মূল পাওয়ার" },
+    meaning: {
+      en: "Minus (−) means short sight: far things are blurry. Plus (+) means long sight: near things are harder to see. The bigger the number, the stronger the lens. Powers go in steps of 0.25.",
+      bn: "মাইনাস (−) মানে ক্ষীণদৃষ্টি: দূরের জিনিস ঝাপসা। প্লাস (+) মানে দূরদৃষ্টি: কাছের জিনিস দেখতে কষ্ট। সংখ্যা যত বড়, লেন্স তত শক্তিশালী। পাওয়ার ০.২৫ করে বাড়ে-কমে।",
+    },
+    example: { en: "−2.00 = moderate short sight; +1.50 = mild long sight.", bn: "−২.০০ = মাঝারি ক্ষীণদৃষ্টি; +১.৫০ = হালকা দূরদৃষ্টি।" },
+  },
+  {
+    term: "CYL",
+    aka: { en: "Cylinder: astigmatism", bn: "সিলিন্ডার: অ্যাস্টিগম্যাটিজম" },
+    meaning: {
+      en: "Extra power in one direction, for an eye that is not perfectly round (astigmatism). Blank or 0 means none. Usually written with a minus sign.",
+      bn: "এক দিকে বাড়তি পাওয়ার, যে চোখের আকার পুরোপুরি গোল নয় তার জন্য (অ্যাস্টিগম্যাটিজম)। ফাঁকা বা ০ মানে নেই। সাধারণত মাইনাস চিহ্ন দিয়ে লেখা হয়।",
+    },
+    example: { en: "−0.75 = mild astigmatism.", bn: "−০.৭৫ = হালকা অ্যাস্টিগম্যাটিজম।" },
+  },
+  {
+    term: "AXIS",
+    aka: { en: "Direction of the cylinder", bn: "সিলিন্ডারের দিক" },
+    meaning: {
+      en: "A number from 1 to 180 (degrees) that says which way the cylinder power lies. It only exists when there is a CYL value. It is a direction, not a strength.",
+      bn: "১ থেকে ১৮০ (ডিগ্রি) পর্যন্ত একটি সংখ্যা, যা বলে সিলিন্ডার পাওয়ার কোন দিকে। শুধু CYL থাকলেই থাকে। এটি দিক, শক্তি নয়।",
+    },
+    example: { en: "×180 or ×90: the lens must be turned exactly this way in the frame.", bn: "×১৮০ বা ×৯০: ফ্রেমে লেন্সটি ঠিক এই দিকেই বসাতে হবে।" },
+  },
+  {
+    term: "ADD",
+    aka: { en: "Addition: extra power for reading", bn: "অ্যাডিশন: পড়ার জন্য বাড়তি পাওয়ার" },
+    meaning: {
+      en: "Added to the distance power for near work, usually after 40. Always plus. Used for reading glasses, bifocals and progressives.",
+      bn: "কাছের কাজের জন্য দূরের পাওয়ারের সঙ্গে যোগ হয়, সাধারণত ৪০-এর পর। সবসময় প্লাস। রিডিং গ্লাস, বাইফোকাল ও প্রগ্রেসিভে লাগে।",
+    },
+    example: { en: "SPH −1.00 with ADD +2.00 → reading power +1.00.", bn: "SPH −১.০০ আর ADD +২.০০ → পড়ার পাওয়ার +১.০০।" },
+  },
+  {
+    term: "PD",
+    aka: { en: "Pupillary distance", bn: "দুই মণির দূরত্ব" },
+    meaning: {
+      en: "The distance between the centres of your pupils in millimetres, so each lens centre sits right in front of each eye. Adults are often around 58–68 mm.",
+      bn: "দুই চোখের মণির কেন্দ্রের মধ্যে দূরত্ব (মিলিমিটারে), যাতে প্রতিটি লেন্সের কেন্দ্র ঠিক চোখের সামনে বসে। প্রাপ্তবয়স্কদের প্রায়ই ৫৮–৬৮ মিমি।",
+    },
+    example: { en: "PD 63, or 31.5 / 31.5 for each eye.", bn: "PD ৬৩, বা প্রতি চোখে ৩১.৫ / ৩১.৫।" },
+  },
+  {
+    term: "PRISM",
+    aka: { en: "Prism (sometimes)", bn: "প্রিজম (কখনো কখনো)" },
+    meaning: {
+      en: "Only on some prescriptions, to help the two eyes work together. If you see it, make sure the shop copies it exactly.",
+      bn: "শুধু কিছু প্রেসক্রিপশনে থাকে, দুই চোখকে একসঙ্গে কাজ করতে সাহায্য করে। থাকলে দোকান যেন ঠিক হুবহু বসায়, খেয়াল রাখুন।",
+    },
+    example: { en: "Written like 1Δ BI (base in).", bn: "লেখা থাকে যেমন 1Δ BI (বেস ইন)।" },
+  },
+];
+
+/** The sample prescription shown on the page, read line by line. */
+export const sampleRx = {
+  re: { sph: "-2.25", cyl: "-0.75", axis: "180", add: "" },
+  le: { sph: "-1.75", cyl: "", axis: "", add: "" },
+  pd: "62",
+};
+
+// ── How glasses are fitted ─────────────────────────────────────────────────
+
+export const fittingSteps: Bilingual[] = [
+  { en: "Bring your latest prescription (or old glasses) to the shop. A prescription is usually best used within about a year.", bn: "সর্বশেষ প্রেসক্রিপশন (বা পুরোনো চশমা) দোকানে নিয়ে যান। প্রেসক্রিপশন সাধারণত এক বছরের মধ্যে ব্যবহার করাই ভালো।" },
+  { en: "Choose a frame that sits level, does not touch your cheeks and is about as wide as your face. The frame size (for example 52□18-140) is printed inside the arm.", bn: "এমন ফ্রেম বেছে নিন যা সোজা বসে, গাল ছোঁয় না, আর মুখের প্রস্থের সমান। ফ্রেমের মাপ (যেমন 52□18-140) ডাঁটির ভেতরে লেখা থাকে।" },
+  { en: "The shop measures your PD, and for bifocals and progressives also the height of your pupils in the chosen frame (fitting height).", bn: "দোকান আপনার PD মাপে; বাইফোকাল ও প্রগ্রেসিভে বাছাই করা ফ্রেমে মণির উচ্চতাও (ফিটিং হাইট) মাপা হয়।" },
+  { en: "Lenses are cut to the frame with each optical centre in front of your pupil, and the cylinder turned to the right axis.", bn: "লেন্স ফ্রেমের মাপে কাটা হয়, প্রতিটির অপটিক্যাল কেন্দ্র মণির সামনে রেখে, আর সিলিন্ডার সঠিক অ্যাক্সিসে ঘুরিয়ে।" },
+  { en: "When you collect them, the shop should check the power with a lensmeter and adjust the nose pads and arms so the glasses sit straight and do not slip.", bn: "নেওয়ার সময় দোকান লেন্সমিটারে পাওয়ার মিলিয়ে দেখবে, আর নোজ প্যাড ও ডাঁটি ঠিক করে দেবে যাতে চশমা সোজা থাকে, পিছলে না পড়ে।" },
+  { en: "New glasses can feel strange for a few days (up to about two weeks for progressives). If you still get headaches, blur or dizziness after that, go back to the shop to re-check the power and fitting.", bn: "নতুন চশমা কয়েক দিন অস্বস্তিকর লাগতে পারে (প্রগ্রেসিভে প্রায় দুই সপ্তাহ পর্যন্ত)। তারপরও মাথাব্যথা, ঝাপসা বা মাথা ঘোরা থাকলে পাওয়ার ও ফিটিং আবার দেখাতে দোকানে যান।" },
+];

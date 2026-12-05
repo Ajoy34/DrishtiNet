@@ -82,3 +82,35 @@ describe("supply orders", () => {
     ).toBe(990);
   });
 });
+
+import { explainLine, explainPd, parsePower } from "@/lib/rx";
+
+describe("prescription explainer", () => {
+  it("reads minus, plus, Bangla digits and plano", () => {
+    expect(parsePower("−2.25")).toBe(-2.25);
+    expect(parsePower("+১.৫০")).toBe(1.5);
+    expect(parsePower("plano")).toBe(0);
+    expect(parsePower("abc")).toBeNaN();
+  });
+
+  it("explains short sight with astigmatism", () => {
+    const keys = explainLine({ sph: "-2.25", cyl: "-0.75", axis: "180", add: "" }).map((n) => `${n.key}:${n.level ?? ""}`);
+    expect(keys).toEqual(["sphMinus:mild", "cyl:mild"]);
+  });
+
+  it("flags a missing axis, unusual steps and suggests high-index", () => {
+    const keys = explainLine({ sph: "-5.10", cyl: "-1.00", axis: "", add: "" }).map((n) => n.key);
+    expect(keys).toEqual(["step", "sphMinus", "axisMissing", "suggestHighIndex"]);
+  });
+
+  it("works out the reading power from ADD", () => {
+    const add = explainLine({ sph: "-1.00", cyl: "", axis: "", add: "+2.00" }).find((n) => n.key === "add");
+    expect(add?.values?.reading).toBe("+1.00");
+  });
+
+  it("checks PD", () => {
+    expect(explainPd("31.5/31.5")?.key).toBe("pdNote");
+    expect(explainPd("20")?.key).toBe("pdOdd");
+    expect(explainPd("")).toBeNull();
+  });
+});

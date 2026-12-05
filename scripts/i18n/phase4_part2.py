@@ -26,9 +26,9 @@ P = {
   "findShop": ("Find an eye shop or a visiting doctor near you", "কাছের চশমার দোকান বা ভিজিটিং ডাক্তার খুঁজুন"),
  },
  "glasses": {
-  "title": ("Glasses guide: lenses, brands and prices", "চশমা গাইড: লেন্স, ব্র্যান্ড ও দাম"),
-  "intro": ("The kinds of prescription lenses, what each is for, and approximate prices in Bangladesh.", "প্রেসক্রিপশন লেন্সের ধরন, কোনটি কীসের জন্য, আর বাংলাদেশে আনুমানিক দাম।"),
-  "card": ("Single vision, bifocal, progressive, blue-cut: what they are and what they cost.", "সিঙ্গেল ভিশন, বাইফোকাল, প্রগ্রেসিভ, ব্লু কাট: কোনটা কী, দাম কেমন।"),
+  "title": ("Glasses guide: choosing, reading your prescription, prices", "চশমা গাইড: বাছাই, প্রেসক্রিপশন পড়া, দাম"),
+  "intro": ("Which glasses suit whom, what − and + mean on your prescription, how glasses are fitted, the kinds of lenses, and approximate prices in Bangladesh.", "কার জন্য কোন চশমা, প্রেসক্রিপশনে − ও + মানে কী, চশমা কীভাবে বানানো ও বসানো হয়, লেন্সের ধরন, আর বাংলাদেশে আনুমানিক দাম।"),
+  "card": ("Which glasses suit you, how to read your prescription (−, +, CYL, AXIS), lens types and prices.", "কোন চশমা আপনার জন্য, প্রেসক্রিপশন কীভাবে পড়বেন (−, +, CYL, AXIS), লেন্সের ধরন ও দাম।"),
   "prescriptionNote": ("Your power comes from an eye test. The lens type and coatings are a choice you make with advice from the shop or doctor.", "পাওয়ার আসে চোখ পরীক্ষা থেকে। লেন্সের ধরন ও কোটিং দোকান বা চিকিৎসকের পরামর্শে আপনি বেছে নেন।"),
   "designs": ("Types of lenses", "লেন্সের ধরন"),
   "materials": ("Lens materials", "লেন্সের উপাদান"),
