@@ -8,6 +8,7 @@ import {
   collectionGroup,
   deleteDoc,
   doc,
+  getDoc,
   type DocumentData,
   type Query,
   GeoPoint,
@@ -211,6 +212,8 @@ export async function fetchApplications(): Promise<Application[]> {
  */
 export async function approveApplication(app: Application, adminUid: string): Promise<string> {
   const taken = new Set((await getDocs(collection(db(), "shops"))).docs.map((d) => str(d.data().slug)));
+  // Never downgrade an admin who applied for their own shop.
+  const applicantRole = app.applicantUid ? str((await getDoc(doc(db(), "users", app.applicantUid))).data()?.role) : "";
   const slug = uniqueSlug(slugify(app.shopName) || `shop-${app.id.slice(0, 6).toLowerCase()}`, taken);
   const shopRef = doc(collection(db(), "shops"));
   const batch = writeBatch(db());
@@ -242,7 +245,9 @@ export async function approveApplication(app: Application, adminUid: string): Pr
     createdAt: serverTimestamp(),
   });
   if (app.tradeLicenceNo) batch.set(doc(db(), "shops", shopRef.id, "private", "details"), { tradeLicenceNo: app.tradeLicenceNo });
-  if (app.applicantUid) batch.set(doc(db(), "users", app.applicantUid), { role: "shop_owner" }, { merge: true });
+  if (app.applicantUid && applicantRole !== "admin") {
+    batch.set(doc(db(), "users", app.applicantUid), { role: "shop_owner" }, { merge: true });
+  }
   batch.update(doc(db(), "shopApplications", app.id), {
     status: "approved",
     shopId: shopRef.id,

@@ -31,7 +31,7 @@ type Section = "overview" | "profile" | "visits";
 export function OwnerDashboard({ section, locale, t }: { section: Section; locale: Locale; t: OwnerStrings }) {
   return (
     <RequireRole
-      allow={["shop_owner"]}
+      allow={["shop_owner", "admin"]}
       locale={locale}
       t={{ dash: t.dash, signIn: t.signIn }}
       fallback={
