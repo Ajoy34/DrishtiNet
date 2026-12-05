@@ -1,0 +1,47 @@
+# Eye-test guide and glasses guide page strings. Each leaf is (english, bangla).
+P = {
+ "nav": {
+  "eyeTests": ("Eye tests", "চোখ পরীক্ষা"),
+  "glassesGuide": ("Glasses guide", "চশমা গাইড"),
+ },
+ "guides": {
+  "title": ("Guides", "গাইড"),
+  "draft": ("Draft written by the DrishtiNet team, awaiting review by an eye doctor.", "দৃষ্টিনেট টিমের লেখা খসড়া, একজন চক্ষু চিকিৎসকের যাচাই বাকি।"),
+ },
+ "eyeTests": {
+  "title": ("Eye tests: what, when and how", "চোখ পরীক্ষা: কী, কখন ও কীভাবে"),
+  "intro": ("What each common eye test checks, when you may need it, what it feels like, and where it is usually done.", "প্রচলিত প্রতিটি চোখ পরীক্ষা কী দেখে, কখন দরকার হতে পারে, কেমন লাগে, আর সাধারণত কোথায় করা হয়।"),
+  "card": ("Learn which test checks what, and when you need it.", "কোন পরীক্ষা কী দেখে আর কখন দরকার, জানুন।"),
+  "whenTitle": ("When to have your eyes checked", "কখন চোখ পরীক্ষা করাবেন"),
+  "what": ("What it checks", "কী দেখা হয়"),
+  "when": ("When it is needed", "কখন দরকার"),
+  "how": ("How it is done", "কীভাবে করা হয়"),
+  "where": ("Usually available at", "সাধারণত যেখানে পাওয়া যায়"),
+  "availability": {
+   "shop": ("Eye shop", "চশমার দোকান"),
+   "doctor": ("Visiting doctor / eye clinic", "ভিজিটিং ডাক্তার / চক্ষু ক্লিনিক"),
+   "hospital": ("Eye hospital", "চক্ষু হাসপাতাল"),
+  },
+  "whereNote": ("This is a general guide; equipment differs from place to place. Call before you go.", "এটি সাধারণ ধারণা; জায়গাভেদে যন্ত্র আলাদা হয়। যাওয়ার আগে কল করে নিন।"),
+  "findShop": ("Find an eye shop or a visiting doctor near you", "কাছের চশমার দোকান বা ভিজিটিং ডাক্তার খুঁজুন"),
+ },
+ "glasses": {
+  "title": ("Glasses guide: lenses, brands and prices", "চশমা গাইড: লেন্স, ব্র্যান্ড ও দাম"),
+  "intro": ("The kinds of prescription lenses, what each is for, and approximate prices in Bangladesh.", "প্রেসক্রিপশন লেন্সের ধরন, কোনটি কীসের জন্য, আর বাংলাদেশে আনুমানিক দাম।"),
+  "card": ("Single vision, bifocal, progressive, blue-cut: what they are and what they cost.", "সিঙ্গেল ভিশন, বাইফোকাল, প্রগ্রেসিভ, ব্লু কাট: কোনটা কী, দাম কেমন।"),
+  "prescriptionNote": ("Your power comes from an eye test. The lens type and coatings are a choice you make with advice from the shop or doctor.", "পাওয়ার আসে চোখ পরীক্ষা থেকে। লেন্সের ধরন ও কোটিং দোকান বা চিকিৎসকের পরামর্শে আপনি বেছে নেন।"),
+  "designs": ("Types of lenses", "লেন্সের ধরন"),
+  "materials": ("Lens materials", "লেন্সের উপাদান"),
+  "features": ("Coatings and special lenses", "কোটিং ও বিশেষ লেন্স"),
+  "pricesTitle": ("Approximate lens prices in Bangladesh", "বাংলাদেশে লেন্সের আনুমানিক দাম"),
+  "pricesNote": ("Per pair of lenses, frame not included. Prices change with your power, the brand and the shop. Collected from public price lists on {date}; check with the shop before buying.", "প্রতি জোড়া লেন্স, ফ্রেম ছাড়া। পাওয়ার, ব্র্যান্ড ও দোকানভেদে দাম বদলায়। {date} তারিখে প্রকাশ্য মূল্য তালিকা থেকে সংগৃহীত; কেনার আগে দোকানে যাচাই করুন।"),
+  "item": ("Lens", "লেন্স"),
+  "range": ("Approx. price", "আনুমানিক দাম"),
+  "brandsTitle": ("Brand examples", "ব্র্যান্ডের উদাহরণ"),
+  "brand": ("Brand", "ব্র্যান্ড"),
+  "examples": ("Example", "উদাহরণ"),
+  "noPrice": ("No reliable current price found; ask the shop", "নির্ভরযোগ্য বর্তমান দাম পাওয়া যায়নি; দোকানে জিজ্ঞেস করুন"),
+  "sources": ("Sources", "সূত্র"),
+  "notEndorsed": ("Brands are listed as examples only. DrishtiNet does not endorse a brand, and these are not our prices.", "ব্র্যান্ডগুলো শুধু উদাহরণ। দৃষ্টিনেট কোনো ব্র্যান্ডের সুপারিশ করে না, এবং এগুলো আমাদের দাম নয়।"),
+ },
+}

@@ -12,6 +12,8 @@ const pages = [
   "/find-a-shop",
   "/doctor-visits",
   "/eye-health",
+  "/eye-tests",
+  "/glasses-guide",
   "/treatments",
   "/research",
   "/device",

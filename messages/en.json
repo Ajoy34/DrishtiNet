@@ -25,7 +25,9 @@
     "language": "বাংলা",
     "languageLabel": "Switch to Bangla",
     "mainNav": "Main navigation",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "eyeTests": "Eye tests",
+    "glassesGuide": "Glasses guide"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -857,5 +859,45 @@
     "notifyMessage": "DrishtiNet: your supply order {id} is now {status}. Total ৳{total}. Thank you.",
     "notifyNote": "Automatic SMS and email need a paid Firebase plan. Until then, the shop sees the new status in its dashboard, and you can message them in one tap.",
     "waitingOrders": "Orders waiting"
+  },
+  "guides": {
+    "title": "Guides",
+    "draft": "Draft written by the DrishtiNet team, awaiting review by an eye doctor."
+  },
+  "eyeTests": {
+    "title": "Eye tests: what, when and how",
+    "intro": "What each common eye test checks, when you may need it, what it feels like, and where it is usually done.",
+    "card": "Learn which test checks what, and when you need it.",
+    "whenTitle": "When to have your eyes checked",
+    "what": "What it checks",
+    "when": "When it is needed",
+    "how": "How it is done",
+    "where": "Usually available at",
+    "availability": {
+      "shop": "Eye shop",
+      "doctor": "Visiting doctor / eye clinic",
+      "hospital": "Eye hospital"
+    },
+    "whereNote": "This is a general guide; equipment differs from place to place. Call before you go.",
+    "findShop": "Find an eye shop or a visiting doctor near you"
+  },
+  "glasses": {
+    "title": "Glasses guide: lenses, brands and prices",
+    "intro": "The kinds of prescription lenses, what each is for, and approximate prices in Bangladesh.",
+    "card": "Single vision, bifocal, progressive, blue-cut: what they are and what they cost.",
+    "prescriptionNote": "Your power comes from an eye test. The lens type and coatings are a choice you make with advice from the shop or doctor.",
+    "designs": "Types of lenses",
+    "materials": "Lens materials",
+    "features": "Coatings and special lenses",
+    "pricesTitle": "Approximate lens prices in Bangladesh",
+    "pricesNote": "Per pair of lenses, frame not included. Prices change with your power, the brand and the shop. Collected from public price lists on {date}; check with the shop before buying.",
+    "item": "Lens",
+    "range": "Approx. price",
+    "brandsTitle": "Brand examples",
+    "brand": "Brand",
+    "examples": "Example",
+    "noPrice": "No reliable current price found; ask the shop",
+    "sources": "Sources",
+    "notEndorsed": "Brands are listed as examples only. DrishtiNet does not endorse a brand, and these are not our prices."
   }
 }

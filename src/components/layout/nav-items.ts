@@ -19,6 +19,8 @@ export const footerNav: { title: keyof Dictionary["footer"]; links: { key: NavKe
       { key: "findShop", path: "/find-a-shop" },
       { key: "doctorVisits", path: "/doctor-visits" },
       { key: "eyeHealth", path: "/eye-health" },
+      { key: "eyeTests", path: "/eye-tests" },
+      { key: "glassesGuide", path: "/glasses-guide" },
       { key: "treatments", path: "/treatments" },
       { key: "eyeCamps", path: "/eye-camps" },
     ],
