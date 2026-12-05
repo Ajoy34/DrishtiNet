@@ -1,4 +1,4 @@
-"""Merge the (en, bn) string tables in phase2_part*.py into messages/en.json and messages/bn.json.
+"""Merge the (en, bn) string tables in phase*_part*.py into messages/en.json and messages/bn.json.
 Run from the repo root: python scripts/i18n/merge.py"""
 import glob, importlib.util, json, os
 
@@ -20,7 +20,7 @@ def deep_merge(dst, src):
 for lang, i in (("en", 0), ("bn", 1)):
     path = f"messages/{lang}.json"
     data = json.load(open(path, encoding="utf-8"))
-    for part in sorted(glob.glob("scripts/i18n/phase2_part*.py")):
+    for part in sorted(glob.glob("scripts/i18n/phase*_part*.py")):
         deep_merge(data, split(load(part), i))
     json.dump(data, open(path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
     open(path, "a", encoding="utf-8").write("\n")

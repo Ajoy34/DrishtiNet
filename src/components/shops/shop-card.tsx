@@ -10,6 +10,7 @@ import { formatDate, formatNumber } from "@/lib/format";
 import { directionsLink, telLink } from "@/lib/links";
 import { areaLabel } from "@/lib/locations";
 import { fill } from "@/lib/utils";
+import { TrackedAnchor } from "./shop-tracking";
 
 export type ShopCardStrings = Pick<Dictionary, "common" | "finder">;
 
@@ -65,13 +66,15 @@ export function ShopCard({
       ) : null}
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
         {shop.phone ? (
-          <a href={telLink(shop.phone)} className={buttonVariants({ size: "sm" })}>
+          <TrackedAnchor shopId={shop.id} stat="calls" href={telLink(shop.phone)} className={buttonVariants({ size: "sm" })}>
             <Phone aria-hidden="true" />
             {t.common.call}
-          </a>
+          </TrackedAnchor>
         ) : null}
         {shop.lat != null && shop.lng != null ? (
-          <a
+          <TrackedAnchor
+            shopId={shop.id}
+            stat="directions"
             href={directionsLink(shop.lat, shop.lng)}
             target="_blank"
             rel="noopener noreferrer"
@@ -79,7 +82,7 @@ export function ShopCard({
           >
             <Navigation aria-hidden="true" />
             {t.common.directions}
-          </a>
+          </TrackedAnchor>
         ) : null}
         <Link href={link} className={buttonVariants({ size: "sm", variant: "ghost" })}>
           {t.common.viewShop}

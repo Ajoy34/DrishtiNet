@@ -8,7 +8,7 @@ import { AUTH_CHANGE_EVENT, clearSignedIn, hasSignedInHint } from "@/lib/auth/cl
 import { formatBdMobile } from "@/lib/phone";
 import { SignOutButton } from "./sign-out-button";
 
-type Labels = { signIn: string; signOut: string };
+type Labels = { signIn: string; signOut: string; dashboard: string };
 
 /** Sign-in link, or the signed-in user's name with a sign-out button. */
 export function AccountMenu({ locale, labels }: { locale: Locale; labels: Labels }) {
@@ -61,9 +61,9 @@ export function AccountMenu({ locale, labels }: { locale: Locale; labels: Labels
   }
   return (
     <div className="flex items-center gap-2">
-      <span className="max-w-32 truncate text-sm text-muted-foreground" title={userLabel}>
-        {userLabel}
-      </span>
+      <Link href={href(locale, "/dashboard")} className={buttonVariants({ variant: "outline", size: "sm" })} title={userLabel}>
+        <span className="max-w-28 truncate">{labels.dashboard}</span>
+      </Link>
       <SignOutButton label={labels.signOut} redirectTo={href(locale)} />
     </div>
   );

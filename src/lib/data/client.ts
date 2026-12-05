@@ -9,12 +9,15 @@
 import {
   addDoc,
   collection,
+  doc,
   getDocsFromServer as getDocs,
+  increment,
   limit,
   orderBy,
   query,
   serverTimestamp,
   Timestamp,
+  updateDoc,
   where,
 } from "firebase/firestore";
 import { getClientDb } from "@/lib/firebase/client";
@@ -92,6 +95,14 @@ export async function fetchFundingTiers(): Promise<FundingTier[]> {
   return snap.docs.map((d) => normaliseTier(d.id, d.data())).sort((a, b) => a.order - b.order);
 }
 
+// ── Shop analytics: +1 on one counter (firestore.rules allows exactly that). ───────
+
+export type StatKey = "views" | "calls" | "directions" | "appointments";
+
+export async function bumpShopStat(shopId: string, key: StatKey): Promise<void> {
+  await updateDoc(doc(getClientDb(), "shops", shopId), { [`stats.${key}`]: increment(1) });
+}
+
 // ── Form submissions. Field lists must match firestore.rules exactly. ────────────────
 
 /** Drops undefined and empty-string optional fields (rules reject unknown or wrong-typed keys). */
@@ -111,6 +122,7 @@ export async function submitAppointment(
       createdAt: serverTimestamp(),
     }),
   );
+  await bumpShopStat(shopId, "appointments").catch(() => undefined); // analytics only
 }
 
 export async function submitCampRegistration(
@@ -164,7 +176,8 @@ export async function submitShopApplication(data: {
   tradeLicenceNo?: string;
   email?: string;
   doctorArrangement?: string;
-  applicantUid?: string;
+  /** Required: the signed-in applicant (rules check it equals request.auth.uid). */
+  applicantUid: string;
 }): Promise<void> {
   await withTimeout(
     addDoc(collection(getClientDb(), "shopApplications"), {

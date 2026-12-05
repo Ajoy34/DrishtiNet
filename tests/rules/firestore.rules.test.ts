@@ -14,6 +14,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  increment,
   query,
   serverTimestamp,
   setDoc,
@@ -125,6 +126,28 @@ describe("shops", () => {
     );
   });
 
+  it("owner may keep nextDoctorVisit in step, as a date or null only", async () => {
+    const ref = doc(owner(), "shops/approved-shop");
+    await assertSucceeds(updateDoc(ref, { nextDoctorVisit: Timestamp.now() }));
+    await assertSucceeds(updateDoc(ref, { nextDoctorVisit: null }));
+    await assertFails(updateDoc(ref, { nextDoctorVisit: "tomorrow" }));
+  });
+
+  it("anyone may add exactly 1 to one counter of an approved shop", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(doc(ctx.firestore(), "shops/approved-shop"), { stats: { views: 5, calls: 0 } });
+      await updateDoc(doc(ctx.firestore(), "shops/pending-shop"), { stats: { views: 0 } });
+    });
+    const ref = doc(anon(), "shops/approved-shop");
+    await assertSucceeds(updateDoc(ref, { "stats.views": increment(1) }));
+    await assertSucceeds(updateDoc(ref, { "stats.directions": increment(1) }));
+    await assertFails(updateDoc(ref, { "stats.views": increment(5) }));
+    await assertFails(updateDoc(ref, { "stats.views": increment(1), "stats.calls": increment(1) }));
+    await assertFails(updateDoc(ref, { "stats.views": increment(1), nameEn: "x" }));
+    await assertFails(updateDoc(ref, { "stats.hacked": increment(1) }));
+    await assertFails(updateDoc(doc(anon(), "shops/pending-shop"), { "stats.views": increment(1) }));
+  });
+
   it("nobody but admin creates shops", async () => {
     await assertFails(setDoc(doc(owner(), "shops/new"), { ownerUid: OWNER, status: "approved" }));
     await assertSucceeds(setDoc(doc(admin(), "shops/new"), { ownerUid: OWNER, status: "pending" }));
@@ -203,6 +226,30 @@ describe("doctor visits and appointments", () => {
   });
 });
 
+describe("roles without custom claims (Spark plan)", () => {
+  const noClaim = (uid: string) => env.authenticatedContext(uid).firestore();
+
+  it("users/{uid}.role = admin grants admin access", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "users/boss"), { role: "admin" });
+    });
+    await assertSucceeds(getDoc(doc(noClaim("boss"), "fundingEnquiries/f1")));
+    await assertFails(getDoc(doc(noClaim("user-1"), "fundingEnquiries/f1")));
+  });
+
+  it("users/{uid}.role = shop_owner lets the owner edit their shop", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "users/doc-owner"), { role: "shop_owner" });
+      await setDoc(doc(ctx.firestore(), "shops/doc-shop"), { ownerUid: "doc-owner", status: "approved" });
+    });
+    await assertSucceeds(updateDoc(doc(noClaim("doc-owner"), "shops/doc-shop"), { nameEn: "Mine" }));
+  });
+
+  it("a user cannot promote themselves", async () => {
+    await assertFails(updateDoc(doc(noClaim("user-1"), "users/user-1"), { role: "admin" }));
+  });
+});
+
 describe("users", () => {
   it("users read only their own profile", async () => {
     await assertSucceeds(getDoc(doc(user("user-1"), "users/user-1")));
@@ -266,17 +313,22 @@ describe("private collections", () => {
       division: "dhaka",
       district: "dhaka",
       services: ["prescription_glasses", "eye_test"],
+      applicantUid: "applicant-1",
       status: "pending",
       createdAt: serverTimestamp(),
     };
-    await assertSucceeds(setDoc(doc(anon(), "shopApplications/s1"), application));
+    const me = user("applicant-1");
+    await assertSucceeds(setDoc(doc(me, "shopApplications/s1"), application));
     await assertSucceeds(
-      setDoc(doc(anon(), "shopApplications/s1b"), { ...application, tradeLicenceNo: "TL-1", email: "o@example.com" }),
+      setDoc(doc(me, "shopApplications/s1b"), { ...application, tradeLicenceNo: "TL-1", email: "o@example.com" }),
     );
-    await assertFails(setDoc(doc(anon(), "shopApplications/s2"), { ...application, status: "approved" }));
-    await assertFails(setDoc(doc(anon(), "shopApplications/s3"), { ...application, reviewedBy: "me" }));
-    await assertFails(setDoc(doc(anon(), "shopApplications/s4"), { ...application, services: [] }));
-    await assertFails(setDoc(doc(anon(), "shopApplications/s5"), { ...application, services: ["surgery"] }));
+    await assertFails(setDoc(doc(anon(), "shopApplications/s0"), application));
+    await assertFails(setDoc(doc(user("someone"), "shopApplications/s0b"), application));
+    await assertFails(setDoc(doc(me, "shopApplications/s2"), { ...application, status: "approved" }));
+    await assertFails(setDoc(doc(me, "shopApplications/s3"), { ...application, reviewedBy: "me" }));
+    await assertFails(setDoc(doc(me, "shopApplications/s4"), { ...application, services: [] }));
+    await assertFails(setDoc(doc(me, "shopApplications/s5"), { ...application, services: ["surgery"] }));
+    await assertSucceeds(getDoc(doc(me, "shopApplications/s1")));
     await assertFails(getDoc(doc(anon(), "shopApplications/s1")));
   });
 

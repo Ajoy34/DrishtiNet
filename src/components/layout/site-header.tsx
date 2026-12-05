@@ -54,7 +54,7 @@ export function SiteHeader({ locale, t }: Props) {
           <LanguageSwitcher locale={locale} label={t.nav.language} ariaLabel={t.nav.languageLabel} />
           <div className="hidden sm:block">
             {/* Client-side: shows the name once Firebase Auth restores the session. */}
-            <AccountMenu locale={locale} labels={{ signIn: t.nav.signIn, signOut: t.nav.signOut }} />
+            <AccountMenu locale={locale} labels={{ signIn: t.nav.signIn, signOut: t.nav.signOut, dashboard: t.nav.dashboard }} />
           </div>
 
           <MobileMenu label={t.nav.menu}>
@@ -82,7 +82,7 @@ export function SiteHeader({ locale, t }: Props) {
             </nav>
             {/* On small phones these controls live here instead of the header bar. */}
             <div className="mt-2 flex flex-col gap-3 border-t px-3 pt-3 pb-1 sm:hidden">
-              <AccountMenu locale={locale} labels={{ signIn: t.nav.signIn, signOut: t.nav.signOut }} />
+              <AccountMenu locale={locale} labels={{ signIn: t.nav.signIn, signOut: t.nav.signOut, dashboard: t.nav.dashboard }} />
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">{t.a11y.displaySettings}</span>
                 <DisplaySettings labels={t.a11y} />

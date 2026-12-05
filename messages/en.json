@@ -24,7 +24,8 @@
     "signOut": "Sign out",
     "language": "বাংলা",
     "languageLabel": "Switch to Bangla",
-    "mainNav": "Main navigation"
+    "mainNav": "Main navigation",
+    "dashboard": "Dashboard"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -446,7 +447,9 @@
     "submit": "Send application",
     "sent": "Application received. Our team will review it and call you.",
     "chooseDistrict": "Choose a district",
-    "chooseDivision": "Choose a division"
+    "chooseDivision": "Choose a division",
+    "signInFirst": "Please sign in first. When we approve your shop, the dashboard login is linked to this account.",
+    "signInButton": "Sign in to apply"
   },
   "contact": {
     "title": "Contact us",
@@ -558,6 +561,223 @@
           "p": "BD Eye-Doc and our eye-examination device are research work. The device is a prototype, not approved for clinical diagnosis."
         }
       ]
+    }
+  },
+  "dash": {
+    "title": "Dashboard",
+    "loading": "Loading…",
+    "signInNeeded": "Please sign in to open your dashboard.",
+    "noAccess": "Your account does not have access to this page.",
+    "notOwnerYet": "This dashboard is for partner shops. Apply to list your shop; we will link it to this account when it is approved.",
+    "apply": "Apply to list your shop",
+    "signedInAs": "Signed in as {name}",
+    "roles": {
+      "user": "User",
+      "shop_owner": "Shop owner",
+      "admin": "Admin"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "saveFailed": "Could not save. Please check your connection and try again.",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this? This cannot be undone.",
+    "add": "Add",
+    "exportCsv": "Download CSV",
+    "refresh": "Refresh",
+    "empty": "Nothing here yet.",
+    "actions": "Actions",
+    "status": "Status",
+    "received": "Received",
+    "view": "View",
+    "back": "Back to dashboard",
+    "required": "Required",
+    "nav": {
+      "overview": "Overview",
+      "profile": "Shop profile",
+      "visits": "Doctor visits",
+      "appointments": "Appointments",
+      "applications": "Applications",
+      "shops": "Shops",
+      "camps": "Camps",
+      "inbox": "Inbox",
+      "users": "Users",
+      "tiers": "Funding tiers"
+    }
+  },
+  "owner": {
+    "title": "My shop",
+    "pickShop": "Shop",
+    "statuses": {
+      "approved": "Live",
+      "pending": "Waiting for approval",
+      "suspended": "Suspended"
+    },
+    "stats": {
+      "views": "Profile views",
+      "calls": "Call taps",
+      "directions": "Direction taps",
+      "appointments": "Appointment requests"
+    },
+    "statsNote": "Counted on the website since your shop went live. A browser counts one view per visit.",
+    "recent": "Recent appointment requests",
+    "viewPublic": "View public page",
+    "noShop": "No shop is linked to your account yet.",
+    "profile": {
+      "nameBn": "Shop name (Bangla)",
+      "nameEn": "Shop name (English)",
+      "description": "About the shop",
+      "phone": "Shop phone (shown publicly)",
+      "whatsapp": "WhatsApp number",
+      "addressBn": "Address (Bangla)",
+      "addressEn": "Address (English)",
+      "area": "Area",
+      "location": "Map location",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "useHere": "Use my current location",
+      "locationHint": "Stand inside your shop and tap the button, or copy the two numbers from Google Maps.",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "opens": "Opens",
+      "closes": "Closes",
+      "services": "Services",
+      "treatments": "Advanced treatments offered",
+      "prices": "Price range (৳, optional)",
+      "min": "From",
+      "max": "To",
+      "photosNote": "Photo uploads will open once file storage is set up. Until then, send photos to the DrishtiNet team.",
+      "savedNote": "Saved. Search and the map show it now; your shop page updates at the next nightly site update.",
+      "invalid": "Please check: both shop names, Bangladeshi mobile numbers, the district, and a map location inside Bangladesh."
+    },
+    "visits": {
+      "add": "Add a visit",
+      "editTitle": "Edit visit",
+      "doctorName": "Doctor's name",
+      "qualification": "Qualification",
+      "bmdc": "BMDC registration number",
+      "bmdcHint": "Enter the doctor's real BMDC number. Patients may check it.",
+      "specialty": "Specialty",
+      "date": "Date",
+      "start": "Starts",
+      "end": "Ends",
+      "fee": "Fee (৳)",
+      "slots": "Number of slots",
+      "upcoming": "Upcoming",
+      "past": "Recent (last 30 days)"
+    },
+    "appointments": {
+      "statuses": {
+        "requested": "New",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "completed": "Done"
+      },
+      "accept": "Accept",
+      "decline": "Decline",
+      "complete": "Mark done",
+      "forVisit": "Visit",
+      "note": "Note",
+      "empty": "No appointment requests yet."
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "overview": {
+      "pendingApps": "Applications waiting",
+      "liveShops": "Live shops",
+      "upcomingCamps": "Upcoming camps",
+      "messages": "Messages and enquiries"
+    },
+    "contentNote": "Articles, treatments, publications and the device page live in the code repository (src/content, messages). Edit them on GitHub; they go live after the next deploy.",
+    "editOnGithub": "Open on GitHub",
+    "applications": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "statuses": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "confirmApprove": "Create the shop and give {name} the shop-owner dashboard?",
+      "confirmReject": "Reject this application?",
+      "licence": "Trade licence",
+      "doctor": "Doctor arrangement",
+      "openShop": "Open shop",
+      "checkFirst": "Check the trade licence and, if possible, visit the shop before approving. Approving makes the shop live (not yet verified)."
+    },
+    "shops": {
+      "verify": "Mark verified",
+      "unverify": "Remove verified",
+      "suspend": "Suspend",
+      "makeLive": "Make live",
+      "owner": "Owner account",
+      "filter": "Show",
+      "all": "All"
+    },
+    "camps": {
+      "add": "Add camp",
+      "editTitle": "Edit camp",
+      "titleBn": "Title (Bangla)",
+      "titleEn": "Title (English)",
+      "date": "Date",
+      "addressBn": "Venue (Bangla)",
+      "addressEn": "Venue (English)",
+      "partner": "Partner shop or doctor",
+      "capacity": "Seats",
+      "registered": "Registered so far",
+      "statuses": {
+        "upcoming": "Upcoming",
+        "closed": "Held (closed)",
+        "cancelled": "Cancelled"
+      },
+      "results": "Results (real numbers only, entered after the camp)",
+      "photos": "Photo URLs, one per line",
+      "registrations": "Registrations"
+    },
+    "inbox": {
+      "tabs": {
+        "appointments": "Appointments",
+        "registrations": "Camp registrations",
+        "funding": "Funding enquiries",
+        "enquiries": "Messages"
+      },
+      "topics": {
+        "contact": "Contact",
+        "device_pilot": "Device pilot",
+        "camp_host": "Host a camp"
+      },
+      "cols": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "org": "Organisation",
+        "area": "Area",
+        "message": "Message",
+        "amount": "Amount",
+        "age": "Age group",
+        "shop": "Shop",
+        "camp": "Camp",
+        "topic": "Topic",
+        "note": "Note"
+      }
+    },
+    "users": {
+      "intro": "Change someone's role here. They need to sign out and sign in again to see the change.",
+      "adminWarning": "Admins can see and change everything, including personal data. Give this role only to the core team.",
+      "role": "Role",
+      "you": "you"
+    },
+    "tiers": {
+      "add": "Add tier",
+      "titleBn": "Title (Bangla)",
+      "titleEn": "Title (English)",
+      "descriptionBn": "Description (Bangla)",
+      "descriptionEn": "Description (English)",
+      "order": "Order",
+      "intro": "Shown on the Support us page. With no tiers, the page shows the default list."
     }
   }
 }

@@ -4,8 +4,10 @@ rules_version = '2';
 //
 // Principles:
 //  - Nothing is open by default. Every collection is listed below; anything else is denied.
-//  - Roles come from the Firebase Auth custom claim `role` ("user" | "shop_owner" | "admin"),
-//    never from a field the user can write.
+//  - Roles: the Firebase Auth custom claim `role` ("user" | "shop_owner" | "admin") when it is
+//    set (npm run set-role), otherwise `users/{uid}.role`. Users can never write their own role
+//    (they create the doc as "user" and may only change their name); admins change it in the
+//    dashboard. This works on the free Spark plan, where Cloud Functions cannot set claims.
 //  - The website is a static export on GitHub Pages: there is no server. Public forms
 //    (appointment requests, camp registrations, funding enquiries, shop applications)
 //    write straight from the browser, so THESE RULES are the validation layer: exact
@@ -23,8 +25,14 @@ service cloud.firestore {
     function signedIn() {
       return request.auth != null;
     }
+    function userDoc() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
     function role() {
-      return signedIn() ? request.auth.token.get('role', 'user') : '';
+      return !signedIn() ? ''
+        : ('role' in request.auth.token) ? request.auth.token.role
+        : exists(userDoc()) ? get(userDoc()).data.get('role', 'user')
+        : 'user';
     }
     function isAdmin() {
       return role() == 'admin';
@@ -65,6 +73,15 @@ service cloud.firestore {
     function createdNow() {
       return data().createdAt == request.time;
     }
+    // One counter in `after` is exactly one more than in `before`; all others unchanged.
+    function statBump(before, after) {
+      let keys = after.diff(before).affectedKeys();
+      let k = keys.toList()[0];
+      return after is map
+        && keys.size() == 1
+        && keys.hasOnly(['views', 'calls', 'directions', 'appointments'])
+        && after[k] == before.get(k, 0) + 1;
+    }
     // A form may record who sent it only as the signed-in user.
     function optionalSelf(field) {
       return !(field in data()) || (signedIn() && data()[field] == request.auth.uid);
@@ -99,14 +116,23 @@ service cloud.firestore {
       allow read: if resource.data.status == 'approved'
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
 
-      // Owners edit their own shop, but never its approval state, ownership,
-      // public URL, counters or the denormalised next-visit field.
+      // Owners edit their own shop, but never its approval state, ownership, public URL
+      // or counters. They keep `nextDoctorVisit` in step with their schedule (no Cloud
+      // Functions on the Spark plan), so it may only be a timestamp or null.
       allow update: if isShopOwner()
         && resource.data.ownerUid == request.auth.uid
         && !changedKeys().hasAny([
-          'ownerUid', 'status', 'verified', 'slug', 'stats',
-          'nextDoctorVisit', 'createdAt', 'tradeLicenceNo', 'isDemo'
-        ]);
+          'ownerUid', 'status', 'verified', 'slug', 'stats', 'createdAt', 'tradeLicenceNo', 'isDemo'
+        ])
+        && (!('nextDoctorVisit' in changedKeys())
+            || request.resource.data.nextDoctorVisit == null
+            || request.resource.data.nextDoctorVisit is timestamp);
+
+      // Anyone may add exactly 1 to one counter of an approved shop (profile views, call and
+      // direction taps, appointment requests). Nothing else may change in the same write.
+      allow update: if resource.data.status == 'approved'
+        && changedKeys().hasOnly(['stats'])
+        && statBump(resource.data.get('stats', {}), request.resource.data.stats);
       // Create / delete: admin only (shops are created when an application is approved).
 
       // Private details (e.g. trade licence) can live here, readable by owner and admin.
@@ -192,13 +218,17 @@ service cloud.firestore {
     }
 
     // ── Applications and enquiries ─────────────────────────────────────
-    // Anyone may apply. Signed-in applicants can read their own application; admin reviews.
+    // Signed-in users may apply and read their own application; admin reviews.
     // Field list matches src/components/forms/shop-application-form.tsx.
     match /shopApplications/{applicationId} {
       allow read: if signedIn() && resource.data.get('applicantUid', null) == request.auth.uid;
       allow create: if hasFields(
-          ['shopName', 'ownerName', 'phone', 'address', 'division', 'district', 'services', 'status', 'createdAt'],
-          ['upazila', 'tradeLicenceNo', 'email', 'doctorArrangement', 'applicantUid'])
+          ['shopName', 'ownerName', 'phone', 'address', 'division', 'district', 'services', 'status', 'createdAt',
+           'applicantUid'],
+          ['upazila', 'tradeLicenceNo', 'email', 'doctorArrangement'])
+        // Applicants sign in first, so that approval can give their account the dashboard.
+        && signedIn()
+        && data().applicantUid == request.auth.uid
         && text(data().shopName, 2, 120)
         && text(data().ownerName, 2, 80)
         && bdMobile(data().phone)
@@ -214,8 +244,7 @@ service cloud.firestore {
         && (!('email' in data()) || email(data().email))
         && optionalText('doctorArrangement', 500)
         && data().status == 'pending'
-        && createdNow()
-        && optionalSelf('applicantUid');
+        && createdNow();
     }
     // Contact messages, device-pilot requests and host-a-camp requests. Admin reads them.
     match /enquiries/{enquiryId} {

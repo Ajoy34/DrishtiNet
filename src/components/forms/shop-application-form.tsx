@@ -25,8 +25,8 @@ type Key =
   | "services";
 
 /** "List your shop" application (collection `shopApplications`, reviewed by admin). */
-export function ShopApplicationForm({ locale, t, a }: { locale: Locale; t: FormStrings; a: Dictionary["apply"] }) {
-  const uid = useId();
+export function ShopApplicationForm({ uid, locale, t, a }: { uid: string; locale: Locale; t: FormStrings; a: Dictionary["apply"] }) {
+  const formId = useId();
   const [values, setValues] = useState<Record<Exclude<Key, "services">, string>>({
     shopName: "",
     ownerName: "",
@@ -49,7 +49,7 @@ export function ShopApplicationForm({ locale, t, a }: { locale: Locale; t: FormS
       if (k === "district") next.upazila = "";
       return next;
     });
-  const id = (k: Key) => `${uid}-${k}`;
+  const id = (k: Key) => `${formId}-${k}`;
   const division = divisions.find((d) => d.key === values.division);
   const upazilas = findDistrict(values.district)?.district.upazilas ?? [];
 
@@ -69,15 +69,7 @@ export function ShopApplicationForm({ locale, t, a }: { locale: Locale; t: FormS
     setErrors(next);
     if (Object.values(next).some(Boolean)) return focusFirstError(e.currentTarget as HTMLFormElement);
     await run(async () => {
-      const [{ submitShopApplication }, { hasSignedInHint }] = await Promise.all([
-        import("@/lib/data/client"),
-        import("@/lib/auth/client-session"),
-      ]);
-      let applicantUid: string | undefined;
-      if (hasSignedInHint()) {
-        const { getClientAuth } = await import("@/lib/firebase/client");
-        applicantUid = getClientAuth().currentUser?.uid;
-      }
+      const { submitShopApplication } = await import("@/lib/data/client");
       await submitShopApplication({
         shopName: values.shopName.trim(),
         ownerName: values.ownerName.trim(),
@@ -90,7 +82,7 @@ export function ShopApplicationForm({ locale, t, a }: { locale: Locale; t: FormS
         tradeLicenceNo: values.tradeLicenceNo.trim() || undefined,
         email: values.email.trim() || undefined,
         doctorArrangement: values.doctorArrangement.trim() || undefined,
-        applicantUid,
+        applicantUid: uid,
       });
     });
   }

@@ -1,4 +1,4 @@
-import { ShopApplicationForm } from "@/components/forms/shop-application-form";
+import { ApplyGate } from "@/components/forms/apply-gate";
 import { PageBody, PageHeader } from "@/components/site/page-header";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { metadataFor } from "@/lib/metadata";
@@ -12,7 +12,7 @@ export default async function PartnerApplyPage() {
       <PageHeader title={t.apply.title} intro={t.apply.intro} />
       <PageBody className="max-w-3xl">
         <div className="rounded-2xl border bg-card p-6 shadow-sm md:p-8">
-          <ShopApplicationForm locale={locale} t={t.forms} a={t.apply} />
+          <ApplyGate locale={locale} t={t.forms} a={t.apply} guard={{ dash: t.dash, signIn: t.nav.signIn }} />
         </div>
       </PageBody>
     </>

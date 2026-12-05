@@ -14,6 +14,7 @@ import { formatBdMobile } from "@/lib/phone";
 import { directionsLink, osmLink, telLink, whatsappLink } from "@/lib/links";
 import { areaLabel } from "@/lib/locations";
 import { ShopLocationMap } from "./shop-location-map";
+import { TrackedAnchor, TrackView } from "./shop-tracking";
 import { ShopVisits } from "./shop-visits";
 
 export type ShopProfileStrings = Pick<Dictionary, "shop" | "common" | "days" | "forms">;
@@ -48,6 +49,7 @@ export function ShopProfile({ shop, locale, t }: { shop: Shop; locale: Locale; t
   return (
     <article>
       {!shop.isDemo ? <JsonLd data={shopJsonLd(shop, locale)} /> : null}
+      <TrackView shopId={shop.id} />
       <div className="border-b bg-gradient-to-b from-secondary to-background">
         <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 md:py-12">
           <Link href={href(locale, "/find-a-shop")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
@@ -70,22 +72,22 @@ export function ShopProfile({ shop, locale, t }: { shop: Shop; locale: Locale; t
           </p>
           <div className="flex flex-wrap gap-2">
             {shop.phone ? (
-              <a href={telLink(shop.phone)} className={buttonVariants()}>
+              <TrackedAnchor shopId={shop.id} stat="calls" href={telLink(shop.phone)} className={buttonVariants()}>
                 <Phone aria-hidden="true" />
                 {t.common.call} {formatBdMobile(shop.phone)}
-              </a>
+              </TrackedAnchor>
             ) : null}
             {shop.whatsapp ? (
-              <a href={whatsappLink(shop.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
+              <TrackedAnchor shopId={shop.id} stat="calls" href={whatsappLink(shop.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
                 <MessageCircle aria-hidden="true" />
                 {t.common.whatsapp}
-              </a>
+              </TrackedAnchor>
             ) : null}
             {shop.lat != null && shop.lng != null ? (
-              <a href={directionsLink(shop.lat, shop.lng)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
+              <TrackedAnchor shopId={shop.id} stat="directions" href={directionsLink(shop.lat, shop.lng)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
                 <Navigation aria-hidden="true" />
                 {t.common.directions}
-              </a>
+              </TrackedAnchor>
             ) : null}
           </div>
         </div>
