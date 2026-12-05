@@ -15,6 +15,15 @@ const s = (v: unknown) => (v == null ? "" : String(v));
 export function AdminInbox({ locale, t }: AdminProps) {
   const i = t.admin.inbox;
   const [tab, setTab] = useState<Tab>("enquiries");
+  // Shop and camp names, so the tables show names instead of document IDs.
+  const names = useAsync(async () => {
+    const d = await import("@/lib/data/dashboard");
+    const [shops, camps] = await Promise.all([d.fetchAllShops(), d.fetchAllCamps()]);
+    return {
+      shops: Object.fromEntries(shops.map((x) => [x.id, x.name[locale]])) as Record<string, string>,
+      camps: Object.fromEntries(camps.map((x) => [x.id, x.title[locale]])) as Record<string, string>,
+    };
+  }, [locale]);
   const state = useAsync(async () => {
     const d = await import("@/lib/data/dashboard");
     const loaders = { appointments: d.fetchAllAppointments, registrations: d.fetchAllRegistrations, funding: d.fetchFundingEnquiries, enquiries: d.fetchEnquiries };
@@ -58,7 +67,20 @@ export function AdminInbox({ locale, t }: AdminProps) {
   const cols = columns[tab];
   const display = (r: Row, c: (typeof cols)[number]) => {
     const v = String(c.csv.value(r) ?? "");
-    return c.csv.header === "topic" ? (i.topics[v as keyof typeof i.topics] ?? v) : v;
+    switch (c.csv.header) {
+      case "topic":
+        return i.topics[v as keyof typeof i.topics] ?? v;
+      case "shopId":
+        return names.data?.shops[v] ?? v;
+      case "campId":
+        return names.data?.camps[v] ?? v;
+      case "status":
+        return t.owner.appointments.statuses[v as keyof typeof t.owner.appointments.statuses] ?? v;
+      case "ageGroup":
+        return t.camps.ages[v as keyof typeof t.camps.ages] ?? v;
+      default:
+        return v;
+    }
   };
 
   return (

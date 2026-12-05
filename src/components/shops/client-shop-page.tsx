@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/site/notice";
 import type { Locale } from "@/i18n/config";
@@ -15,6 +16,11 @@ export function ClientShopPage({ locale, t }: { locale: Locale; t: ShopProfileSt
     const { fetchShopBySlug } = await import("@/lib/data/client");
     return fetchShopBySlug(slug);
   }, [slug]);
+
+  // Static export: this page has no per-shop metadata, so set the tab title in the browser.
+  useEffect(() => {
+    if (shop) document.title = `${shop.name[locale]} | ${locale === "bn" ? "দৃষ্টিনেট" : "DrishtiNet"}`;
+  }, [shop, locale]);
 
   if (loading) return <p role="status" className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">{t.shop.loading}</p>;
   if (error)
