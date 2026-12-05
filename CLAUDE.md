@@ -6,7 +6,7 @@ Bangladesh eye-care network. Repo: github.com/Ajoy34/DrishtiNet · Live: https:/
 · Firebase project: `drishtinet`.
 
 The full product spec is in [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md). Read it before starting a phase.
-Build in phases (§8) and stop for review after each. Current status: **Phase 3 (dashboards) done and tested live.** Next: Phase 4 supply store.
+Build in phases (§8) and stop for review after each. Current status: **Phase 4 (supply store) built.** Next: Phase 5 (later items).
 
 ## Hard rules (from spec §9)
 - Never invent statistics, testimonials, doctor names, partner shops or camp results. Use clearly-labelled placeholders.

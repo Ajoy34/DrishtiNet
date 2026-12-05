@@ -103,7 +103,7 @@ const demoShops = [
 ] as const;
 
 async function removeDemoShops() {
-  for (const name of ["shops", "camps"]) {
+  for (const name of ["shops", "camps", "products"]) {
     const snap = await db.collection(name).where("isDemo", "==", true).get();
     for (const doc of snap.docs) {
       await db.recursiveDelete(doc.ref);
@@ -136,6 +136,27 @@ async function seedDemoCamp() {
     createdAt: FieldValue.serverTimestamp(),
   });
   console.log("camps/demo-camp");
+}
+
+/** A few DEMO catalogue items so the supply store can be tried. Prices are placeholders, not real offers. */
+async function seedDemoProducts() {
+  const items = [
+    { id: "demo-frame", sku: "DEMO-F1", nameEn: "DEMO metal frame", nameBn: "ডেমো মেটাল ফ্রেম", category: "frame", wholesalePrice: 1, stock: 20 },
+    { id: "demo-lens", sku: "DEMO-L1", nameEn: "DEMO single-vision lens pair", nameBn: "ডেমো সিঙ্গেল ভিশন লেন্স জোড়া", category: "lens", wholesalePrice: 1, stock: 50 },
+    { id: "demo-chart", sku: "DEMO-E1", nameEn: "DEMO vision test chart", nameBn: "ডেমো দৃষ্টি পরীক্ষার চার্ট", category: "equipment", wholesalePrice: 1, stock: 5 },
+  ];
+  for (const { id, ...item } of items) {
+    await db.doc(`products/${id}`).set({
+      ...item,
+      isDemo: true,
+      descriptionEn: "DEMO product for testing. Not for sale.",
+      descriptionBn: "পরীক্ষার জন্য ডেমো পণ্য। বিক্রির জন্য নয়।",
+      images: [],
+      active: true,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  }
+  console.log(`products: ${items.length} DEMO items`);
 }
 
 async function seed() {
@@ -204,6 +225,7 @@ async function seed() {
   }
 
   await seedDemoCamp();
+  await seedDemoProducts();
 
   console.log(
     "\nDone. Demo shops and the demo camp are marked isDemo: true — remove them with `npm run seed -- --remove-demo`.",

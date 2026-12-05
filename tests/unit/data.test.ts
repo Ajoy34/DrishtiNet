@@ -69,3 +69,16 @@ describe("shop links", () => {
     expect(shopHref("en", "new shop", new Set())).toBe("/en/shop/?s=new%20shop");
   });
 });
+
+import { orderTotal } from "@/lib/data/store";
+
+describe("supply orders", () => {
+  it("adds up quantity × unit price", () => {
+    expect(
+      orderTotal([
+        { productId: "a", sku: "F1", name: "Frame", qty: 3, unitPrice: 250 },
+        { productId: "b", sku: "L1", name: "Lens", qty: 2, unitPrice: 120 },
+      ]),
+    ).toBe(990);
+  });
+});

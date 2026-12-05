@@ -605,7 +605,11 @@
       "camps": "Camps",
       "inbox": "Inbox",
       "users": "Users",
-      "tiers": "Funding tiers"
+      "tiers": "Funding tiers",
+      "store": "Supply store",
+      "orders": "My orders",
+      "products": "Products",
+      "supplyOrders": "Supply orders"
     }
   },
   "owner": {
@@ -780,5 +784,78 @@
       "order": "Order",
       "intro": "Shown on the Support us page. With no tiers, the page shows the default list."
     }
+  },
+  "store": {
+    "intro": "Order frames, lenses and equipment from DrishtiNet at wholesale prices. Pay cash on delivery or by bank transfer; our team confirms every order by phone.",
+    "categories": {
+      "all": "All",
+      "frame": "Frames",
+      "lens": "Lenses",
+      "contact_lens": "Contact lenses",
+      "equipment": "Equipment"
+    },
+    "sku": "Code",
+    "price": "Wholesale price",
+    "inStock": "{n} in stock",
+    "outOfStock": "Out of stock",
+    "add": "Add",
+    "qty": "Quantity",
+    "cart": "Your order",
+    "cartEmpty": "Add products to start an order.",
+    "remove": "Remove",
+    "total": "Total",
+    "payment": "Payment",
+    "payments": {
+      "cod": "Cash on delivery",
+      "bank_transfer": "Bank transfer (we send the details)"
+    },
+    "note": "Note for our team",
+    "place": "Place order",
+    "placing": "Placing order…",
+    "placed": "Order placed. Our team will call to confirm it.",
+    "failed": "Could not place the order. Please try again.",
+    "priceNote": "Prices are checked again when we confirm your order.",
+    "noProducts": "The catalogue is being prepared. Please check back soon.",
+    "statuses": {
+      "requested": "Requested",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "orderNo": "Order {id}",
+    "cancel": "Cancel order",
+    "confirmCancel": "Cancel this order?",
+    "noOrders": "You have not placed any orders yet.",
+    "updated": "Updated {date}",
+    "activeOrders": "Active supply orders"
+  },
+  "adminStore": {
+    "addProduct": "Add product",
+    "editProduct": "Edit product",
+    "nameBn": "Name (Bangla)",
+    "nameEn": "Name (English)",
+    "category": "Category",
+    "descriptionBn": "Description (Bangla)",
+    "descriptionEn": "Description (English)",
+    "price": "Wholesale price (৳)",
+    "stock": "Stock",
+    "images": "Image URLs, one per line",
+    "active": "Show in the store",
+    "hidden": "Hidden",
+    "priceMismatch": "Price differs from the catalogue (now ৳{price})",
+    "lowStock": "Not enough stock (have {n})",
+    "next": {
+      "confirmed": "Confirm",
+      "shipped": "Mark shipped",
+      "delivered": "Mark delivered",
+      "cancelled": "Cancel"
+    },
+    "confirmStatus": "Change this order to “{status}”?",
+    "stockNote": "Confirming takes the items out of stock; cancelling a confirmed order puts them back.",
+    "notify": "Tell the shop on WhatsApp",
+    "notifyMessage": "DrishtiNet: your supply order {id} is now {status}. Total ৳{total}. Thank you.",
+    "notifyNote": "Automatic SMS and email need a paid Firebase plan. Until then, the shop sees the new status in its dashboard, and you can message them in one tap.",
+    "waitingOrders": "Orders waiting"
   }
 }

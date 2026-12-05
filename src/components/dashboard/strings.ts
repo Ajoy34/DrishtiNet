@@ -9,6 +9,7 @@ export const ownerStrings = (t: Dictionary) => ({
   forms: t.forms,
   apply: t.apply,
   finder: t.finder,
+  store: t.store,
   signIn: t.nav.signIn,
   shopStrings: t.shop,
 });
@@ -21,5 +22,7 @@ export const adminStrings = (t: Dictionary) => ({
   camps: t.camps,
   support: t.support,
   finder: t.finder,
+  store: t.store,
+  adminStore: t.adminStore,
   signIn: t.nav.signIn,
 });

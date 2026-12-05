@@ -13,6 +13,8 @@ export const ownerNav: { key: NavKey; path: string }[] = [
   { key: "overview", path: "/dashboard/shop" },
   { key: "profile", path: "/dashboard/shop/profile" },
   { key: "visits", path: "/dashboard/shop/visits" },
+  { key: "store", path: "/dashboard/shop/store" },
+  { key: "orders", path: "/dashboard/shop/orders" },
 ];
 
 export const adminNav: { key: NavKey; path: string }[] = [
@@ -20,6 +22,8 @@ export const adminNav: { key: NavKey; path: string }[] = [
   { key: "applications", path: "/dashboard/admin/applications" },
   { key: "shops", path: "/dashboard/admin/shops" },
   { key: "camps", path: "/dashboard/admin/camps" },
+  { key: "supplyOrders", path: "/dashboard/admin/orders" },
+  { key: "products", path: "/dashboard/admin/products" },
   { key: "inbox", path: "/dashboard/admin/inbox" },
   { key: "users", path: "/dashboard/admin/users" },
   { key: "tiers", path: "/dashboard/admin/tiers" },

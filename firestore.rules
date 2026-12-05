@@ -214,10 +214,30 @@ service cloud.firestore {
     match /products/{productId} {
       allow read: if isShopOwner();
     }
-    // Owners read their own orders. Creating orders is defined in Phase 4 (supply store);
-    // until then only admin can write them.
+    // Supply orders. A shop owner orders for their own shop; it always starts as "requested".
+    // Rules cannot loop over `items`, so prices are checked by admin before confirming (the
+    // admin page flags any line whose price differs from the catalogue). Owners may cancel
+    // only while the order is still "requested". Admin moves it along the pipeline.
     match /supplyOrders/{orderId} {
       allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn()
+        && hasFields(['shopId', 'ownerUid', 'items', 'total', 'paymentMethod', 'status', 'createdAt'], ['note'])
+        && data().ownerUid == request.auth.uid
+        && ownsShop(data().shopId)
+        && data().items is list
+        && data().items.size() >= 1
+        && data().items.size() <= 50
+        && data().total is number
+        && data().total >= 0
+        && data().paymentMethod in ['cod', 'bank_transfer']
+        && data().status == 'requested'
+        && optionalText('note', 500)
+        && createdNow();
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == 'requested'
+        && changedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'cancelled';
     }
 
     // ── Applications and enquiries ─────────────────────────────────────

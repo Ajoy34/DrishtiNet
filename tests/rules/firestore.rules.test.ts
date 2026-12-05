@@ -358,10 +358,43 @@ describe("private collections", () => {
     await assertSucceeds(getDoc(doc(owner(), "products/p1")));
   });
 
-  it("owners read only their own supply orders and cannot create them directly", async () => {
+  it("owners read only their own supply orders", async () => {
     await assertSucceeds(getDoc(doc(owner(), "supplyOrders/o1")));
     await assertFails(getDoc(doc(owner(OTHER_OWNER), "supplyOrders/o1")));
-    await assertFails(setDoc(doc(owner(), "supplyOrders/o2"), { ownerUid: OWNER, total: 1 }));
+  });
+
+  const order = {
+    shopId: "approved-shop",
+    ownerUid: OWNER,
+    items: [{ productId: "p1", name: "Frame", qty: 2, unitPrice: 100 }],
+    total: 200,
+    paymentMethod: "cod",
+    status: "requested",
+    createdAt: serverTimestamp(),
+  };
+
+  it("an owner can order for their own shop, as requested only", async () => {
+    await assertSucceeds(setDoc(doc(owner(), "supplyOrders/o2"), order));
+    await assertSucceeds(setDoc(doc(owner(), "supplyOrders/o2b"), { ...order, note: "Deliver after 5 pm" }));
+    await assertFails(setDoc(doc(owner(), "supplyOrders/o3"), { ...order, status: "confirmed" }));
+    await assertFails(setDoc(doc(owner(), "supplyOrders/o4"), { ...order, items: [] }));
+    await assertFails(setDoc(doc(owner(), "supplyOrders/o5"), { ...order, paymentMethod: "card" }));
+    await assertFails(setDoc(doc(owner(), "supplyOrders/o6"), { ...order, ownerUid: OTHER_OWNER }));
+    // Someone else's shop, or a plain user:
+    await assertFails(setDoc(doc(owner(OTHER_OWNER), "supplyOrders/o7"), { ...order, ownerUid: OTHER_OWNER }));
+    await assertFails(setDoc(doc(user(OWNER), "supplyOrders/o8"), order));
+  });
+
+  it("an owner may cancel only while requested, and never confirm", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "supplyOrders/req"), { ...order, createdAt: Timestamp.now() });
+      await setDoc(doc(ctx.firestore(), "supplyOrders/conf"), { ...order, status: "confirmed", createdAt: Timestamp.now() });
+    });
+    await assertFails(updateDoc(doc(owner(), "supplyOrders/req"), { status: "confirmed" }));
+    await assertFails(updateDoc(doc(owner(OTHER_OWNER), "supplyOrders/req"), { status: "cancelled" }));
+    await assertSucceeds(updateDoc(doc(owner(), "supplyOrders/req"), { status: "cancelled" }));
+    await assertFails(updateDoc(doc(owner(), "supplyOrders/conf"), { status: "cancelled" }));
+    await assertSucceeds(updateDoc(doc(admin(), "supplyOrders/conf"), { status: "shipped" }));
   });
 
   it("unknown collections are denied", async () => {

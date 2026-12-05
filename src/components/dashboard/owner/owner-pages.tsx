@@ -18,14 +18,16 @@ import { RequireRole } from "../require-role";
 import { useMyShop } from "./use-my-shop";
 import { OwnerProfileForm } from "./owner-profile-form";
 import { OwnerVisits } from "./owner-visits";
+import { OwnerOrders } from "./owner-orders";
+import { OwnerStore } from "./owner-store";
 
-export type OwnerStrings = Pick<Dictionary, "dash" | "owner" | "common" | "days" | "forms" | "apply" | "finder"> & {
+export type OwnerStrings = Pick<Dictionary, "dash" | "owner" | "common" | "days" | "forms" | "apply" | "finder" | "store"> & {
   signIn: string;
   /** Labels for VisitCard. */
   shopStrings: Dictionary["shop"];
 };
 
-type Section = "overview" | "profile" | "visits";
+type Section = "overview" | "profile" | "visits" | "store" | "orders";
 
 /** Entry for /dashboard/shop[/profile|/visits]: guard → shop picker → section. */
 export function OwnerDashboard({ section, locale, t }: { section: Section; locale: Locale; t: OwnerStrings }) {
@@ -71,6 +73,8 @@ function OwnerArea({ uid, section, locale, t }: { uid: string; section: Section;
           {section === "overview" ? <Overview shop={shop} locale={locale} t={t} /> : null}
           {section === "profile" ? <OwnerProfileForm key={shop.id} shop={shop} locale={locale} t={t} /> : null}
           {section === "visits" ? <OwnerVisits shopId={shop.id} locale={locale} t={t} /> : null}
+          {section === "store" ? <OwnerStore key={shop.id} shopId={shop.id} uid={uid} locale={locale} t={t} /> : null}
+          {section === "orders" ? <OwnerOrders shopId={shop.id} uid={uid} locale={locale} t={t} /> : null}
         </div>
       )}
     </DashShell>

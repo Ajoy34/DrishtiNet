@@ -7,13 +7,15 @@ import { RequireRole } from "../require-role";
 import { AdminApplications } from "./admin-applications";
 import { AdminCamps } from "./admin-camps";
 import { AdminInbox } from "./admin-inbox";
+import { AdminOrders } from "./admin-orders";
 import { AdminOverview } from "./admin-overview";
+import { AdminProducts } from "./admin-products";
 import { AdminShops } from "./admin-shops";
 import { AdminTiers } from "./admin-tiers";
 import { AdminUsers } from "./admin-users";
 
 export type AdminStrings = ReturnType<typeof adminStrings>;
-export type AdminSection = "overview" | "applications" | "shops" | "camps" | "inbox" | "users" | "tiers";
+export type AdminSection = "overview" | "applications" | "shops" | "camps" | "inbox" | "users" | "tiers" | "orders" | "products";
 export type AdminProps = { locale: Locale; t: AdminStrings; adminUid: string };
 
 export function AdminDashboard({ section, locale, t }: { section: AdminSection; locale: Locale; t: AdminStrings }) {
@@ -30,6 +32,8 @@ export function AdminDashboard({ section, locale, t }: { section: AdminSection; 
             {section === "inbox" ? <AdminInbox {...props} /> : null}
             {section === "users" ? <AdminUsers {...props} /> : null}
             {section === "tiers" ? <AdminTiers {...props} /> : null}
+            {section === "orders" ? <AdminOrders {...props} /> : null}
+            {section === "products" ? <AdminProducts {...props} /> : null}
           </DashShell>
         );
       }}
