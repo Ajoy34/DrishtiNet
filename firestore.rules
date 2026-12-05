@@ -74,13 +74,16 @@ service cloud.firestore {
       return data().createdAt == request.time;
     }
     // One counter in `after` is exactly one more than in `before`; all others unchanged.
+    // (Sets have no toList(), so each allowed counter is checked by name.)
+    function bumped(before, after, k) {
+      return after.get(k, 0) == before.get(k, 0) + 1;
+    }
     function statBump(before, after) {
-      let keys = after.diff(before).affectedKeys();
-      let k = keys.toList()[0];
       return after is map
-        && keys.size() == 1
-        && keys.hasOnly(['views', 'calls', 'directions', 'appointments'])
-        && after[k] == before.get(k, 0) + 1;
+        && after.diff(before).affectedKeys().size() == 1
+        && after.diff(before).affectedKeys().hasOnly(['views', 'calls', 'directions', 'appointments'])
+        && (bumped(before, after, 'views') || bumped(before, after, 'calls')
+            || bumped(before, after, 'directions') || bumped(before, after, 'appointments'));
     }
     // A form may record who sent it only as the signed-in user.
     function optionalSelf(field) {
