@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { PageBody, PageHeader } from "@/components/site/page-header";
-import { ShopFinder } from "@/components/shops/shop-finder";
+import { FinderModes } from "@/components/shops/finder-modes";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getApprovedShopsAtBuild } from "@/lib/data/build-time";
 import { metadataFor } from "@/lib/metadata";
@@ -15,7 +15,7 @@ export default async function FindAShopPage() {
       <PageBody>
         {/* Reads ?district=…&service=… in the browser. */}
         <Suspense fallback={<p className="text-muted-foreground">{t.common.loading}</p>}>
-          <ShopFinder locale={locale} t={{ common: t.common, finder: t.finder }} builtSlugs={built.map((s) => s.slug)} />
+          <FinderModes locale={locale} t={{ common: t.common, finder: t.finder, nearby: t.nearby }} builtSlugs={built.map((s) => s.slug)} />
         </Suspense>
       </PageBody>
     </>

@@ -22,6 +22,8 @@ export const adminNav: { key: NavKey; path: string }[] = [
   { key: "applications", path: "/dashboard/admin/applications" },
   { key: "shops", path: "/dashboard/admin/shops" },
   { key: "camps", path: "/dashboard/admin/camps" },
+  { key: "martOrders", path: "/dashboard/admin/mart-orders" },
+  { key: "martItems", path: "/dashboard/admin/mart" },
   { key: "supplyOrders", path: "/dashboard/admin/orders" },
   { key: "products", path: "/dashboard/admin/products" },
   { key: "inbox", path: "/dashboard/admin/inbox" },

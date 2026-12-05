@@ -240,6 +240,36 @@ service cloud.firestore {
         && request.resource.data.status == 'cancelled';
     }
 
+    // ── DrishtiMart (public shop) ─────────────────────────────────────
+    // Catalogue: anyone may browse; admin edits (catch-all).
+    match /martItems/{itemId} {
+      allow read: if true;
+    }
+    // Orders: anyone may place one (cash on delivery, confirmed by phone). Rules cannot loop
+    // over `items`, so admin checks prices before confirming. Customers who were signed in
+    // can read their own orders; admin moves them along.
+    match /martOrders/{orderId} {
+      allow read: if signedIn() && resource.data.get('userUid', null) == request.auth.uid;
+      allow create: if hasFields(
+          ['name', 'phone', 'district', 'address', 'items', 'total', 'payment', 'status', 'createdAt'],
+          ['note', 'prescriptionNote', 'userUid'])
+        && text(data().name, 2, 80)
+        && bdMobile(data().phone)
+        && text(data().district, 2, 40)
+        && text(data().address, 5, 300)
+        && data().items is list
+        && data().items.size() >= 1
+        && data().items.size() <= 30
+        && data().total is number
+        && data().total >= 0
+        && data().payment == 'cod'
+        && data().status == 'requested'
+        && optionalText('note', 500)
+        && optionalText('prescriptionNote', 500)
+        && createdNow()
+        && optionalSelf('userUid');
+    }
+
     // ── Applications and enquiries ─────────────────────────────────────
     // Signed-in users may apply and read their own application; admin reviews.
     // Field list matches src/components/forms/shop-application-form.tsx.
@@ -272,7 +302,7 @@ service cloud.firestore {
     // Contact messages, device-pilot requests and host-a-camp requests. Admin reads them.
     match /enquiries/{enquiryId} {
       allow create: if hasFields(['topic', 'name', 'phone', 'message', 'createdAt'], ['email', 'org', 'area'])
-        && data().topic in ['contact', 'device_pilot', 'camp_host']
+        && data().topic in ['contact', 'device_pilot', 'camp_host', 'medicine']
         && text(data().name, 2, 80)
         && bdMobile(data().phone)
         && text(data().message, 10, 2000)

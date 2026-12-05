@@ -397,6 +397,40 @@ describe("private collections", () => {
     await assertSucceeds(updateDoc(doc(admin(), "supplyOrders/conf"), { status: "shipped" }));
   });
 
+  it("DrishtiMart: anyone browses the catalogue; only admin edits it", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "martItems/m1"), { nameEn: "Glasses", price: 1000, active: true });
+    });
+    await assertSucceeds(getDoc(doc(anon(), "martItems/m1")));
+    await assertFails(updateDoc(doc(user(), "martItems/m1"), { price: 1 }));
+    await assertSucceeds(updateDoc(doc(admin(), "martItems/m1"), { price: 900 }));
+  });
+
+  it("DrishtiMart: anyone can place a valid cash-on-delivery order, nobody else reads it", async () => {
+    const order = {
+      name: "Rahima",
+      phone: "+8801712345678",
+      district: "dhaka",
+      address: "House 1, Road 2, Mirpur",
+      items: [{ itemId: "m1", name: "Glasses", qty: 1, price: 1000 }],
+      total: 1000,
+      payment: "cod",
+      status: "requested",
+      createdAt: serverTimestamp(),
+    };
+    await assertSucceeds(setDoc(doc(anon(), "martOrders/o1"), order));
+    await assertSucceeds(setDoc(doc(anon(), "martOrders/o2"), { ...order, prescriptionNote: "Will show at delivery" }));
+    await assertFails(setDoc(doc(anon(), "martOrders/o3"), { ...order, payment: "card" }));
+    await assertFails(setDoc(doc(anon(), "martOrders/o4"), { ...order, status: "delivered" }));
+    await assertFails(setDoc(doc(anon(), "martOrders/o5"), { ...order, items: [] }));
+    await assertFails(setDoc(doc(anon(), "martOrders/o6"), { ...order, phone: "123" }));
+    await assertFails(setDoc(doc(user("u-1"), "martOrders/o7"), { ...order, userUid: "u-2" }));
+    await assertSucceeds(setDoc(doc(user("u-1"), "martOrders/o8"), { ...order, userUid: "u-1" }));
+    await assertFails(getDoc(doc(anon(), "martOrders/o1")));
+    await assertSucceeds(getDoc(doc(user("u-1"), "martOrders/o8")));
+    await assertSucceeds(getDoc(doc(admin(), "martOrders/o1")));
+  });
+
   it("unknown collections are denied", async () => {
     await assertFails(setDoc(doc(user(), "anything/x"), { a: 1 }));
     await assertFails(getDoc(doc(anon(), "anything/x")));

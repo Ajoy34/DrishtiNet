@@ -1,0 +1,39 @@
+name: Refresh eye-care places (OpenStreetMap)
+
+# Downloads every eye shop, eye hospital and eye clinic in Bangladesh from OpenStreetMap into
+# public/data/eyecare-bd.json (used by the "near me" map) and commits it when it changes.
+# Kept out of the deploy so a slow map server never holds up a release; the commit triggers
+# a normal deploy.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 20 * * *" # 02:41 in Dhaka, daily
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-eyecare
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Download from OpenStreetMap
+        run: node scripts/fetch-osm-eyecare.mjs
+      - name: Commit if the places changed
+        run: |
+          git add public/data/eyecare-bd.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          # Only the date moved: not worth a commit.
+          if [ "$(git diff --cached --numstat | awk '{print $1+$2}')" = "0" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh eye-care places from OpenStreetMap"
+          git push

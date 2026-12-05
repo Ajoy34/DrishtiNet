@@ -5,6 +5,7 @@ type NavKey = keyof Dictionary["nav"];
 /** Links shown in the header, in order. Paths are without the locale prefix. */
 export const mainNav: { key: NavKey; path: string }[] = [
   { key: "findShop", path: "/find-a-shop" },
+  { key: "mart", path: "/mart" },
   { key: "doctorVisits", path: "/doctor-visits" },
   { key: "eyeHealth", path: "/eye-health" },
   { key: "eyeCamps", path: "/eye-camps" },
@@ -17,6 +18,7 @@ export const footerNav: { title: keyof Dictionary["footer"]; links: { key: NavKe
     title: "explore",
     links: [
       { key: "findShop", path: "/find-a-shop" },
+      { key: "mart", path: "/mart" },
       { key: "doctorVisits", path: "/doctor-visits" },
       { key: "eyeHealth", path: "/eye-health" },
       { key: "eyeTests", path: "/eye-tests" },

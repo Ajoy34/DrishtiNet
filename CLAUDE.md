@@ -41,6 +41,19 @@ Build in phases (§8) and stop for review after each. Current status: **Phase 4 
   drafts are noindex and left out of the sitemap), publications `src/content/publications.ts`.
 - Strings were added with `scripts/i18n/phase2_part*.py` + `merge.py`; edit `messages/*.json` directly from now on.
 
+## Visual refresh, DrishtiMart, near-me map (after Phase 4)
+- Photos: `src/content/photos.ts` (Unsplash License, hotlinked, credited by `<Photo>`); they are illustrative,
+  never presented as DrishtiNet camps. Replace with the team's own photos when available.
+- Home facts: `src/content/facts.ts`, each checked against its source. Never add an unsourced number.
+- Motion: `<Reveal>` / `<CountUp>` in `src/components/site/motion.tsx`; content stays visible without JS and
+  for reduced-motion users.
+- Near me: `public/data/eyecare-bd.json` is a snapshot of OpenStreetMap eye-care places inside Bangladesh
+  (`scripts/fetch-osm-eyecare.mjs`, filtered with `scripts/bd-outline.json`), refreshed daily by
+  `.github/workflows/refresh-eyecare.yml`. Live Overpass (`src/lib/osm.ts`) is only a fallback.
+- DrishtiMart `/mart`: `martItems` (public read, admin write) and `martOrders` (public create, validated).
+  Sample listings are flagged `isSample` and badged. No medicines are listed: medicine requests go to the
+  `enquiries` inbox (topic `medicine`) for a licensed pharmacy partner. "Most affordable" is not claimed.
+
 ## Stack facts that differ from the spec or from older Next.js
 - **Next.js 16.5.** Read `node_modules/next/dist/docs/` before using an API you have not checked.
 - **i18n uses Next's built-in pattern, not `next-intl`**: routes live under `src/app/[lang]/`, `getDictionary()` / `getLocale()` in `src/i18n/dictionaries.ts` read the locale with `next/root-params`. Client components receive strings as props.

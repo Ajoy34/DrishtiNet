@@ -24,5 +24,7 @@ export const adminStrings = (t: Dictionary) => ({
   finder: t.finder,
   store: t.store,
   adminStore: t.adminStore,
+  mart: t.mart,
+  adminMart: t.adminMart,
   signIn: t.nav.signIn,
 });

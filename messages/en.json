@@ -27,7 +27,9 @@
     "mainNav": "Main navigation",
     "dashboard": "Dashboard",
     "eyeTests": "Eye tests",
-    "glassesGuide": "Glasses guide"
+    "glassesGuide": "Glasses guide",
+    "mart": "DrishtiMart",
+    "nearMe": "Near me"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -38,8 +40,8 @@
     "displaySettings": "Display settings"
   },
   "home": {
-    "heroTitle": "Good eye care, close to home",
-    "heroSubtitle": "Find a trusted eye shop near you, see when an eye doctor is visiting, and learn how to protect your eyes.",
+    "heroTitle": "Clear sight for every child and family in Bangladesh",
+    "heroSubtitle": "Find trusted eye shops, eye hospitals and visiting doctors near you, order affordable glasses on DrishtiMart, and join free eye camps.",
     "ctaFindShop": "Find an eye shop near me",
     "ctaListShop": "List your shop",
     "searchTitle": "Find an eye shop",
@@ -62,7 +64,62 @@
     "deviceCta": "See the prototype",
     "supportTitle": "Support our research",
     "supportBody": "We are looking for partners and funding for the device, AI screening and free eye camps.",
-    "supportCta": "How you can help"
+    "supportCta": "How you can help",
+    "eyebrow": "Bangladesh's eye-care network",
+    "badgeCamps": "Free eye camps",
+    "badgeDoctors": "Visiting eye doctors",
+    "badgeMart": "Glasses delivered",
+    "gapTitle": "The eye-care gap in Bangladesh",
+    "gapIntro": "Most vision problems in children can be solved with an eye test and a pair of glasses. Too many families cannot reach either. DrishtiNet brings both closer.",
+    "sources": "Sources",
+    "servicesTitle": "Everything for your eyes, in one place",
+    "services": {
+      "near": {
+        "title": "Eye care near me",
+        "body": "Eye shops, eye hospitals and doctors around you on a map."
+      },
+      "doctors": {
+        "title": "Visiting doctors",
+        "body": "See when an eye doctor visits a shop near you and request a serial."
+      },
+      "mart": {
+        "title": "DrishtiMart",
+        "body": "Affordable glasses, lenses and eye-care products, ordered online."
+      },
+      "camps": {
+        "title": "Free eye camps",
+        "body": "Free vision tests and glasses with local partners."
+      },
+      "tests": {
+        "title": "Which eye test?",
+        "body": "What each test checks, when you need it, how it feels."
+      },
+      "glasses": {
+        "title": "Read your prescription",
+        "body": "What − and + mean, which lenses suit you, and prices."
+      }
+    },
+    "howTitle": "How DrishtiNet works",
+    "howPeople": "For you and your family",
+    "howShops": "For eye shops",
+    "people": {
+      "1": "Find an eye shop, hospital or visiting doctor near you.",
+      "2": "Get your eyes tested and understand your prescription.",
+      "3": "Buy glasses at a partner shop or order on DrishtiMart."
+    },
+    "shops": {
+      "1": "List your shop for free and get a verified badge.",
+      "2": "Show your doctor days and receive serial requests.",
+      "3": "Order frames, lenses and equipment at wholesale prices."
+    },
+    "nearTitle": "Eye care near you",
+    "nearBody": "Share your location to see eye shops, eye hospitals and doctors around you, and which of them are DrishtiNet partners.",
+    "nearCta": "Show eye care near me",
+    "martTitle": "DrishtiMart: affordable glasses, delivered",
+    "martBody": "Glasses, lenses, contact lenses and eye-care products at fair prices. Order online, pay cash on delivery.",
+    "martCta": "Visit DrishtiMart",
+    "photoNote": "Photos are illustrative (Unsplash). Our own camp photos are coming.",
+    "photoCredit": "Photo"
   },
   "footer": {
     "tagline": "A network of eye shops across Bangladesh.",
@@ -611,7 +668,9 @@
       "store": "Supply store",
       "orders": "My orders",
       "products": "Products",
-      "supplyOrders": "Supply orders"
+      "supplyOrders": "Supply orders",
+      "martItems": "DrishtiMart items",
+      "martOrders": "DrishtiMart orders"
     }
   },
   "owner": {
@@ -754,7 +813,8 @@
       "topics": {
         "contact": "Contact",
         "device_pilot": "Device pilot",
-        "camp_host": "Host a camp"
+        "camp_host": "Host a camp",
+        "medicine": "Medicine request"
       },
       "cols": {
         "name": "Name",
@@ -943,5 +1003,99 @@
     "pdOdd": "Adult PD is usually 50–75 mm; check this number.",
     "nearHint": "With an ADD you can choose reading glasses, bifocals or progressives (see “Types of lenses”).",
     "empty": "Type a number to see what it means."
+  },
+  "nearby": {
+    "tabNear": "All eye care near me",
+    "tabPartners": "DrishtiNet partners",
+    "usingYou": "Showing places around your location.",
+    "usingDhaka": "Showing central Dhaka. Share your location to see your area.",
+    "radius": "Distance",
+    "km": "{n} km",
+    "kinds": {
+      "partner": "DrishtiNet partners",
+      "shop": "Eye shops",
+      "hospital": "Eye hospitals",
+      "clinic": "Eye clinics",
+      "doctor": "Eye doctors"
+    },
+    "kindOne": {
+      "partner": "DrishtiNet partner",
+      "shop": "Eye shop",
+      "hospital": "Eye hospital",
+      "clinic": "Eye clinic",
+      "doctor": "Eye doctor"
+    },
+    "summary": "Within {km} km: {total} eye-care places, of which {partners} are DrishtiNet partners.",
+    "none": "Nothing found within this distance. Try a larger distance.",
+    "loading": "Finding eye care around you…",
+    "error": "Could not load map places right now. Partner shops still work; try again later.",
+    "legend": "Map legend",
+    "osmNote": "Places other than partners come from OpenStreetMap (© OpenStreetMap contributors, ODbL). They may be incomplete or out of date and are not checked by DrishtiNet. Only partners are verified.",
+    "updated": "Map data updated {date}.",
+    "showMore": "Show more",
+    "invite": "Is this your shop? List it on DrishtiNet"
+  },
+  "mart": {
+    "title": "DrishtiMart",
+    "tagline": "Affordable glasses, lenses and eye care, ordered online",
+    "intro": "Fair prices from the DrishtiNet network. Order here, pay cash on delivery; our team calls to confirm every order.",
+    "promises": {
+      "fair": "Fair, clear prices",
+      "cod": "Cash on delivery",
+      "call": "We call to confirm",
+      "doctors": "Visiting eye doctors"
+    },
+    "categories": {
+      "all": "All",
+      "glasses": "Glasses",
+      "lenses": "Lenses",
+      "sunglasses": "Sunglasses",
+      "contact_lenses": "Contact lenses",
+      "eye_care": "Eye care",
+      "medicine": "Medicines"
+    },
+    "search": "Search products",
+    "sample": "Sample",
+    "sampleNote": "Items marked “Sample” are example listings. Real products and prices are being added by the DrishtiMart team.",
+    "rx": "Prescription needed",
+    "save": "Save ৳{n}",
+    "add": "Add to order",
+    "inCart": "In your order: {n}",
+    "cart": "Your order",
+    "cartEmpty": "Your order is empty. Add products to start.",
+    "items": "{n} items",
+    "remove": "Remove",
+    "total": "Total",
+    "checkout": "Order now",
+    "district": "District",
+    "address": "Delivery address",
+    "note": "Note (power, colour, time to call)",
+    "prescription": "Your prescription",
+    "prescriptionHint": "Type the numbers (or write “I will show it on delivery”). A pharmacist or optician checks it before we deliver.",
+    "payment": "Payment: cash on delivery",
+    "place": "Place order",
+    "placing": "Placing your order…",
+    "placed": "Order received! We will call {phone} to confirm it.",
+    "failed": "Could not place the order. Please check your details and connection.",
+    "empty": "No products here yet.",
+    "medicineTitle": "Medicines",
+    "medicineBody": "Eye medicines are supplied only against a valid prescription, through licensed pharmacy partners. Tell us what you need and our team will call you.",
+    "medicineMessage": "Medicine name and your prescription details",
+    "medicineSent": "Thank you. Our team will call you about your medicine.",
+    "doctorsTitle": "Visiting eye doctors",
+    "doctorsBody": "Upcoming doctor days at DrishtiNet partner shops. Request a serial from the shop.",
+    "noDoctors": "No visiting doctors are scheduled yet.",
+    "seeAllDoctors": "All doctor visits"
+  },
+  "adminMart": {
+    "loadSample": "Add sample catalogue",
+    "loadSampleNote": "Adds 12 clearly marked sample listings so the shop is not empty. Edit or delete them as real products arrive.",
+    "loaded": "Added {n} sample items.",
+    "price": "Price (৳)",
+    "mrp": "Printed price (৳, optional)",
+    "rxRequired": "Needs a prescription",
+    "isSample": "Sample listing",
+    "order": "Position",
+    "prescription": "Prescription"
   }
 }

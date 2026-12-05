@@ -114,3 +114,35 @@ describe("prescription explainer", () => {
     expect(explainPd("")).toBeNull();
   });
 });
+
+import { classify, overpassQuery, parseOverpass } from "@/lib/osm";
+
+describe("OpenStreetMap eye-care places", () => {
+  it("classifies opticians, hospitals, clinics and doctors", () => {
+    expect(classify({ shop: "optician" })).toBe("shop");
+    expect(classify({ amenity: "hospital", name: "Islamia Eye Hospital" })).toBe("hospital");
+    expect(classify({ amenity: "clinic" })).toBe("clinic");
+    expect(classify({ healthcare: "optometrist" })).toBe("doctor");
+  });
+
+  it("parses Overpass output, drops unnamed places and duplicates, sorts by distance", () => {
+    const places = parseOverpass(
+      {
+        elements: [
+          { type: "node", id: 1, lat: 23.75, lon: 90.38, tags: { shop: "optician", name: "Far Optics" } },
+          { type: "way", id: 2, center: { lat: 23.7466, lon: 90.3761 }, tags: { amenity: "hospital", name: "Eye Hospital", "name:bn": "চক্ষু হাসপাতাল", phone: "+8801700000000" } },
+          { type: "node", id: 3, lat: 23.7466, lon: 90.3761, tags: { amenity: "hospital", name: "Eye Hospital" } },
+          { type: "node", id: 4, lat: 23.7, lon: 90.4, tags: { shop: "optician" } },
+        ],
+      },
+      [23.7465, 90.376],
+    );
+    expect(places.map((p) => p.name)).toEqual(["Eye Hospital", "Far Optics"]);
+    expect(places[0].nameBn).toBe("চক্ষু হাসপাতাল");
+    expect(places[0].kind).toBe("hospital");
+  });
+
+  it("builds an Overpass query around the point", () => {
+    expect(overpassQuery(23.7465, 90.376, 5000)).toContain("(around:5000,23.74650,90.37600)");
+  });
+});

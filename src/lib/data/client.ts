@@ -150,7 +150,7 @@ export async function submitFundingEnquiry(data: {
   );
 }
 
-export type EnquiryTopic = "contact" | "device_pilot" | "camp_host";
+export type EnquiryTopic = "contact" | "device_pilot" | "camp_host" | "medicine";
 
 export async function submitEnquiry(data: {
   topic: EnquiryTopic;
