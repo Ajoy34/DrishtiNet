@@ -1,8 +1,13 @@
 import { AdminDashboard } from "@/components/dashboard/admin/admin-pages";
 import { adminStrings } from "@/components/dashboard/strings";
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { isLocale } from "@/i18n/config";
+import { getDictionary, getDictionaryFor, getLocale } from "@/i18n/dictionaries";
 
-export const metadata = { robots: { index: false } };
+export const generateMetadata = async ({ params }: { params: Promise<{ lang: string }> }) => {
+  const { lang } = await params;
+  const t = await getDictionaryFor(isLocale(lang) ? lang : "bn");
+  return { title: t.dash.title, robots: { index: false } };
+};
 
 export default async function Page() {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
