@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "{brand}: eye shops, eye health and free eye camps across Bangladesh",
+    "description": "Find an eye shop near you, see which doctors visit which shop, learn how to look after your eyes, and join free eye camps across Bangladesh."
+  },
+  "nav": {
+    "home": "Home",
+    "findShop": "Find a shop",
+    "doctorVisits": "Doctor visits",
+    "eyeHealth": "Eye health",
+    "treatments": "Treatments",
+    "eyeCamps": "Free eye camps",
+    "research": "Research",
+    "device": "Our device",
+    "supportUs": "Support us",
+    "partner": "List your shop",
+    "about": "About us",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms",
+    "medicalDisclaimer": "Medical disclaimer",
+    "menu": "Menu",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "বাংলা",
+    "languageLabel": "Switch to Bangla",
+    "mainNav": "Main navigation"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "textSize": "Text size",
+    "smaller": "Make text smaller",
+    "larger": "Make text larger",
+    "highContrast": "High contrast",
+    "displaySettings": "Display settings"
+  },
+  "home": {
+    "heroTitle": "Good eye care, close to home",
+    "heroSubtitle": "Find a trusted eye shop near you, see when an eye doctor is visiting, and learn how to protect your eyes.",
+    "ctaFindShop": "Find an eye shop near me",
+    "ctaListShop": "List your shop"
+  },
+  "footer": {
+    "tagline": "A network of eye shops across Bangladesh.",
+    "explore": "Explore",
+    "forShops": "For shop owners",
+    "organisation": "About",
+    "legal": "Legal",
+    "disclaimer": "Information on this site is general. It is not a diagnosis. Please see a qualified eye doctor.",
+    "rights": "All rights reserved."
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Sign in to save shops, book a doctor visit, or manage your shop.",
+    "phoneLabel": "Mobile number",
+    "phoneHint": "Bangladeshi number, for example 01712345678",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeLabel": "6-digit code",
+    "codeSent": "We sent a code by SMS to {phone}.",
+    "verify": "Verify and sign in",
+    "verifying": "Checking…",
+    "changeNumber": "Use a different number",
+    "or": "or",
+    "google": "Continue with Google",
+    "invalidPhone": "Please enter a valid Bangladeshi mobile number.",
+    "invalidCode": "That code is not right. Please check and try again.",
+    "tooManyRequests": "Too many tries. Please wait a few minutes and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "signedInAs": "Signed in as {name}",
+    "continue": "Continue"
+  },
+  "common": {
+    "loading": "Loading…",
+    "placeholderNotice": "Placeholder: this content will be replaced before launch.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "We could not find that page.",
+    "backHome": "Back to home"
+  }
+}

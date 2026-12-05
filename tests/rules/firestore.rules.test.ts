@@ -1,0 +1,294 @@
+/**
+ * Firestore security-rule tests. Run with: npm run test:rules
+ * (starts the Firestore + Storage emulators; needs Java 21).
+ */
+import { readFileSync } from "node:fs";
+import {
+  assertFails,
+  assertSucceeds,
+  initializeTestEnvironment,
+  type RulesTestEnvironment,
+} from "@firebase/rules-unit-testing";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  where,
+} from "firebase/firestore";
+import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+
+let env: RulesTestEnvironment;
+
+const OWNER = "owner-1";
+const OTHER_OWNER = "owner-2";
+
+beforeAll(async () => {
+  env = await initializeTestEnvironment({
+    projectId: "demo-bd-eyecare-rules",
+    firestore: { rules: readFileSync("firestore.rules", "utf8") },
+  });
+});
+
+afterAll(async () => {
+  await env.cleanup();
+});
+
+beforeEach(async () => {
+  await env.clearFirestore();
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, "shops/approved-shop"), {
+      ownerUid: OWNER,
+      status: "approved",
+      verified: true,
+      nameEn: "Approved shop",
+      slug: "approved-shop",
+    });
+    await setDoc(doc(db, "shops/pending-shop"), {
+      ownerUid: OTHER_OWNER,
+      status: "pending",
+      verified: false,
+      nameEn: "Pending shop",
+      slug: "pending-shop",
+    });
+    await setDoc(doc(db, "shops/approved-shop/doctorVisits/v1"), {
+      doctor: { name: "DEMO", bmdcRegNo: "DEMO-0000", qualification: "", specialty: "" },
+      date: Timestamp.now(),
+      startTime: "10:00",
+      endTime: "13:00",
+    });
+    await setDoc(doc(db, "shops/approved-shop/doctorVisits/v1/appointments/a1"), {
+      userName: "Test",
+      phone: "+8801700000000",
+      status: "requested",
+      userUid: "booker-1",
+    });
+    await setDoc(doc(db, "users/user-1"), { name: "U", role: "user" });
+    await setDoc(doc(db, "fundingEnquiries/f1"), { name: "X" });
+    await setDoc(doc(db, "camps/c1"), { title: "Camp", status: "upcoming" });
+    await setDoc(doc(db, "camps/c1/registrations/r1"), { name: "R", phone: "+8801700000001" });
+    await setDoc(doc(db, "products/p1"), { name: "Frame", wholesalePrice: 100 });
+    await setDoc(doc(db, "supplyOrders/o1"), { ownerUid: OWNER, total: 100 });
+  });
+});
+
+const anon = () => env.unauthenticatedContext().firestore();
+const user = (uid = "user-1") => env.authenticatedContext(uid, { role: "user" }).firestore();
+const owner = (uid = OWNER) => env.authenticatedContext(uid, { role: "shop_owner" }).firestore();
+const admin = () => env.authenticatedContext("admin-1", { role: "admin" }).firestore();
+
+describe("shops", () => {
+  it("public can read approved shops", async () => {
+    await assertSucceeds(getDoc(doc(anon(), "shops/approved-shop")));
+  });
+
+  it("public cannot read pending shops", async () => {
+    await assertFails(getDoc(doc(anon(), "shops/pending-shop")));
+  });
+
+  it("public list must filter on approved status", async () => {
+    await assertSucceeds(getDocs(query(collection(anon(), "shops"), where("status", "==", "approved"))));
+    await assertFails(getDocs(collection(anon(), "shops")));
+  });
+
+  it("owner can read own pending shop", async () => {
+    await assertSucceeds(getDoc(doc(owner(OTHER_OWNER), "shops/pending-shop")));
+  });
+
+  it("owner can edit allowed fields of own shop", async () => {
+    await assertSucceeds(updateDoc(doc(owner(), "shops/approved-shop"), { nameEn: "New name" }));
+  });
+
+  it("owner cannot change status, verified, ownerUid or stats", async () => {
+    const ref = doc(owner(), "shops/approved-shop");
+    await assertFails(updateDoc(ref, { status: "pending" }));
+    await assertFails(updateDoc(ref, { verified: false }));
+    await assertFails(updateDoc(ref, { ownerUid: "someone-else" }));
+    await assertFails(updateDoc(ref, { stats: { views: 9999 } }));
+  });
+
+  it("owner cannot edit another owner's shop", async () => {
+    await assertFails(updateDoc(doc(owner(), "shops/pending-shop"), { nameEn: "Hijack" }));
+  });
+
+  it("a plain user cannot edit a shop even if ownerUid matches", async () => {
+    await assertFails(
+      updateDoc(doc(env.authenticatedContext(OWNER, { role: "user" }).firestore(), "shops/approved-shop"), {
+        nameEn: "x",
+      }),
+    );
+  });
+
+  it("nobody but admin creates shops", async () => {
+    await assertFails(setDoc(doc(owner(), "shops/new"), { ownerUid: OWNER, status: "approved" }));
+    await assertSucceeds(setDoc(doc(admin(), "shops/new"), { ownerUid: OWNER, status: "pending" }));
+  });
+});
+
+describe("doctor visits and appointments", () => {
+  it("public reads visits of approved shops", async () => {
+    await assertSucceeds(getDoc(doc(anon(), "shops/approved-shop/doctorVisits/v1")));
+  });
+
+  it("owner can add a visit to own shop", async () => {
+    await assertSucceeds(
+      setDoc(doc(owner(), "shops/approved-shop/doctorVisits/v2"), {
+        doctor: { name: "Dr", bmdcRegNo: "A-1", qualification: "", specialty: "" },
+        date: Timestamp.now(),
+        startTime: "10:00",
+        endTime: "12:00",
+      }),
+    );
+  });
+
+  it("other owners cannot add visits", async () => {
+    await assertFails(
+      setDoc(doc(owner(OTHER_OWNER), "shops/approved-shop/doctorVisits/v3"), {
+        doctor: { name: "Dr", bmdcRegNo: "A-1" },
+        date: Timestamp.now(),
+        startTime: "10:00",
+        endTime: "12:00",
+      }),
+    );
+  });
+
+  it("appointments: public can send a valid request but not read any", async () => {
+    const path = "shops/approved-shop/doctorVisits/v1/appointments";
+    const valid = { userName: "Rahim", phone: "+8801712345678", status: "requested", createdAt: serverTimestamp() };
+    await assertFails(getDoc(doc(anon(), `${path}/a1`)));
+    await assertSucceeds(setDoc(doc(anon(), `${path}/a2`), valid));
+    await assertSucceeds(setDoc(doc(anon(), `${path}/a3`), { ...valid, note: "Evening please" }));
+    // Bad phone, wrong status, extra field, client-chosen time, someone else's uid:
+    await assertFails(setDoc(doc(anon(), `${path}/a4`), { ...valid, phone: "12345" }));
+    await assertFails(setDoc(doc(anon(), `${path}/a5`), { ...valid, status: "accepted" }));
+    await assertFails(setDoc(doc(anon(), `${path}/a6`), { ...valid, nid: "123" }));
+    await assertFails(setDoc(doc(anon(), `${path}/a7`), { ...valid, createdAt: Timestamp.now() }));
+    await assertFails(setDoc(doc(user("u-1"), `${path}/a8`), { ...valid, userUid: "u-2" }));
+    await assertSucceeds(setDoc(doc(user("u-1"), `${path}/a9`), { ...valid, userUid: "u-1" }));
+  });
+
+  it("appointments: cannot be sent to a shop that is not approved", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "shops/pending-shop/doctorVisits/v9"), { date: Timestamp.now() });
+    });
+    await assertFails(
+      setDoc(doc(anon(), "shops/pending-shop/doctorVisits/v9/appointments/x"), {
+        userName: "Rahim",
+        phone: "+8801712345678",
+        status: "requested",
+        createdAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  it("appointments: owner reads and may change only the status", async () => {
+    const ref = doc(owner(), "shops/approved-shop/doctorVisits/v1/appointments/a1");
+    await assertSucceeds(getDoc(ref));
+    await assertSucceeds(updateDoc(ref, { status: "accepted" }));
+    await assertFails(updateDoc(ref, { phone: "+8801999999999" }));
+    await assertFails(updateDoc(ref, { status: "hacked" }));
+  });
+
+  it("appointments: the booker can read their own", async () => {
+    await assertSucceeds(
+      getDoc(doc(user("booker-1"), "shops/approved-shop/doctorVisits/v1/appointments/a1")),
+    );
+    await assertFails(getDoc(doc(user("someone"), "shops/approved-shop/doctorVisits/v1/appointments/a1")));
+  });
+});
+
+describe("users", () => {
+  it("users read only their own profile", async () => {
+    await assertSucceeds(getDoc(doc(user("user-1"), "users/user-1")));
+    await assertFails(getDoc(doc(user("user-2"), "users/user-1")));
+  });
+
+  it("users create their own profile only with role user", async () => {
+    const profile = { name: "N", role: "user", createdAt: serverTimestamp() };
+    await assertSucceeds(setDoc(doc(user("new-1"), "users/new-1"), profile));
+    await assertFails(setDoc(doc(user("new-2"), "users/new-2"), { ...profile, role: "admin" }));
+    await assertFails(setDoc(doc(user("new-3"), "users/someone-else"), profile));
+    await assertFails(setDoc(doc(anon(), "users/new-4"), profile));
+  });
+
+  it("users may change their name but not their role", async () => {
+    await assertSucceeds(updateDoc(doc(user("user-1"), "users/user-1"), { name: "New" }));
+    await assertFails(updateDoc(doc(user("user-1"), "users/user-1"), { role: "admin" }));
+  });
+});
+
+describe("private collections", () => {
+  it("camp registrations and funding enquiries are readable by admin only", async () => {
+    await assertFails(getDoc(doc(user(), "camps/c1/registrations/r1")));
+    await assertFails(getDoc(doc(owner(), "fundingEnquiries/f1")));
+    await assertSucceeds(getDoc(doc(admin(), "camps/c1/registrations/r1")));
+    await assertSucceeds(getDoc(doc(admin(), "fundingEnquiries/f1")));
+  });
+
+  it("anyone can register for an upcoming camp with valid fields only", async () => {
+    const reg = { name: "Karim", phone: "+8801812345678", ageGroup: "adult", area: "Mirpur", createdAt: serverTimestamp() };
+    await assertSucceeds(setDoc(doc(anon(), "camps/c1/registrations/r2"), reg));
+    await assertFails(setDoc(doc(anon(), "camps/c1/registrations/r3"), { ...reg, ageGroup: "99" }));
+    await assertFails(setDoc(doc(anon(), "camps/c1/registrations/r4"), { ...reg, nid: "1234567890" }));
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "camps/old"), { title: "Old", status: "closed" });
+    });
+    await assertFails(setDoc(doc(anon(), "camps/old/registrations/r5"), reg));
+  });
+
+  it("anyone can send a valid funding enquiry", async () => {
+    const enquiry = {
+      name: "Nadia",
+      email: "nadia@example.org",
+      message: "We would like to sponsor a camp.",
+      createdAt: serverTimestamp(),
+    };
+    await assertSucceeds(setDoc(doc(anon(), "fundingEnquiries/f2"), enquiry));
+    await assertSucceeds(
+      setDoc(doc(anon(), "fundingEnquiries/f3"), { ...enquiry, org: "NGO", amountRange: "1-5 lakh" }),
+    );
+    await assertFails(setDoc(doc(anon(), "fundingEnquiries/f4"), { name: "spam" }));
+    await assertFails(setDoc(doc(anon(), "fundingEnquiries/f5"), { ...enquiry, email: "not-an-email" }));
+  });
+
+  it("anyone can apply to list a shop, as pending only", async () => {
+    const application = {
+      shopName: "Test Optical",
+      ownerName: "Owner",
+      phone: "+8801912345678",
+      status: "pending",
+      createdAt: serverTimestamp(),
+    };
+    await assertSucceeds(setDoc(doc(anon(), "shopApplications/s1"), application));
+    await assertFails(setDoc(doc(anon(), "shopApplications/s2"), { ...application, status: "approved" }));
+    await assertFails(setDoc(doc(anon(), "shopApplications/s3"), { ...application, reviewedBy: "me" }));
+    await assertFails(getDoc(doc(anon(), "shopApplications/s1")));
+  });
+
+  it("camps are public", async () => {
+    await assertSucceeds(getDoc(doc(anon(), "camps/c1")));
+  });
+
+  it("products are for shop owners only", async () => {
+    await assertFails(getDoc(doc(anon(), "products/p1")));
+    await assertFails(getDoc(doc(user(), "products/p1")));
+    await assertSucceeds(getDoc(doc(owner(), "products/p1")));
+  });
+
+  it("owners read only their own supply orders and cannot create them directly", async () => {
+    await assertSucceeds(getDoc(doc(owner(), "supplyOrders/o1")));
+    await assertFails(getDoc(doc(owner(OTHER_OWNER), "supplyOrders/o1")));
+    await assertFails(setDoc(doc(owner(), "supplyOrders/o2"), { ownerUid: OWNER, total: 1 }));
+  });
+
+  it("unknown collections are denied", async () => {
+    await assertFails(setDoc(doc(user(), "anything/x"), { a: 1 }));
+    await assertFails(getDoc(doc(anon(), "anything/x")));
+  });
+});

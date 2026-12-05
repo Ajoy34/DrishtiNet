@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firebase
+.emulator-data/
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+database-debug.log
+*-firebase-adminsdk-*.json
+service-account*.json
+
+# allow the documented example env file and the public production config
+!.env.example
+!.env.production
+.pages-preview/

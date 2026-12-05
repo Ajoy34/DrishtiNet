@@ -1,0 +1,58 @@
+@AGENTS.md
+
+# DrishtiNet (দৃষ্টিনেট) — project notes
+
+Bangladesh eye-care network. Repo: github.com/Ajoy34/DrishtiNet · Live: https://ajoy34.github.io/DrishtiNet/
+· Firebase project: `drishtinet`.
+
+The full product spec is in [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md). Read it before starting a phase.
+Build in phases (§8) and stop for review after each. Current status: **Phase 1 (Foundation) done.**
+
+## Hard rules (from spec §9)
+- Never invent statistics, testimonials, doctor names, partner shops or camp results. Use clearly-labelled placeholders.
+- No medical advice beyond general, disclaimed information. Article bodies stay `TODO` until a doctor reviews them.
+- Never call the device approved, certified or diagnostic.
+- No payment gateway in v1.
+- No secrets in code. Every env var is documented in `.env.example`. The Admin SDK lives only in `scripts/` (Node), never in `src/`.
+- Never deploy open Firestore/Storage rules.
+- Every UI string lives in `messages/bn.json` + `messages/en.json`. Bangla is the default locale.
+
+## Hosting: static export on GitHub Pages (team decision; replaces Vercel / App Hosting)
+- `output: "export"`, `trailingSlash: true`, `images.unoptimized`, `basePath` from `NEXT_PUBLIC_BASE_PATH`
+  ("/DrishtiNet" in CI, empty locally). Use `next/link` / `next/image` so the base path is added for you.
+- **Not available:** proxy/middleware, route handlers, server actions, cookies/headers, ISR, `cacheComponents`.
+  Every route under a dynamic segment needs `generateStaticParams`. Data that changes after the build
+  (shops, visits, camps) is fetched in Client Components with the Firebase client SDK.
+- `public/index.html` sends `/` to `/bn/` (or the language saved in the `NEXT_LOCALE` cookie).
+- `scripts/flatten-segments.mjs` runs as `postbuild`: Next 16.5 writes prefetch payloads in nested folders
+  but the router asks for flat names; without it client-side navigation shows an empty page.
+- Deploy: `.github/workflows/deploy.yml` on push to `main` (also runs the rule tests with Java 21).
+- Public Firebase web config for production is in `.env.production` (committed; public values only).
+
+## Stack facts that differ from the spec or from older Next.js
+- **Next.js 16.5.** Read `node_modules/next/dist/docs/` before using an API you have not checked.
+- **i18n uses Next's built-in pattern, not `next-intl`**: routes live under `src/app/[lang]/`, `getDictionary()` / `getLocale()` in `src/i18n/dictionaries.ts` read the locale with `next/root-params`. Client components receive strings as props.
+- **shadcn/ui** is set up with the `base-nova` style (Base UI primitives) and the `cn` package. Buttons are enlarged for 44px+ tap targets; `variant="cta"` is the warm accent.
+- Brand, contact and partnership model (`commission`) are in `src/config/site.ts`. Logo: `src/components/layout/logo.tsx` (`LogoMark`, `Wordmark`); favicon copy in `src/app/icon.svg`.
+
+## Decisions
+- **Public forms write from the browser** (appointments, camp registrations, funding enquiries, shop applications).
+  `firestore.rules` is the validation layer: exact field lists, types, lengths, BD mobile format, fixed status,
+  `createdAt == request.time`. Spam protection is Firebase App Check (reCAPTCHA v3), enforced in the console.
+  Supply-order creation is defined in Phase 4.
+- **Auth is client-side only.** Firebase Auth persists the session; `src/lib/auth/client-session.ts` keeps a
+  localStorage hint so the Auth SDK loads only for people who signed in on that device. First sign-in creates
+  `users/{uid}` (rules allow role "user" only). Dashboards (Phase 3) guard in the browser; rules enforce.
+- Roles live in the Auth custom claim `role`; `users/{uid}.role` mirrors it for display only. Change with `npm run set-role`.
+- Stats counters, `status`, `verified`, `slug`, `nextDoctorVisit` are admin-only fields.
+- The trade licence number is kept in `shops/{id}/private/details`, not on the public shop doc.
+- Upazila lists are empty until imported from a verified source (`npm run import:upazilas`).
+
+## Commands
+- `npm run dev` — app on :3000 (needs emulators running for auth/data).
+- `npm run emulators` — Auth, Firestore, Storage emulators + UI on :4000 (project `demo-bd-eyecare`). **Needs Java 21+.**
+- `npm run seed` — locations, services, treatments, 3 DEMO shops into the emulator. `-- --remove-demo` deletes them.
+- `npm run set-role -- --phone 017XXXXXXXX --role admin`
+- `npm run check` — lint + typecheck + unit tests + static build. Run after every phase.
+- `npm run test:rules` — Firestore/Storage rule tests against the emulator (Java 21+; also runs in CI).
+- On Windows Git Bash, prefix base-path builds with `MSYS_NO_PATHCONV=1` or the path gets mangled.

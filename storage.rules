@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Security rules for Firebase Storage.
+//  - Shop owners upload images only, max 2 MB, only into shops/{shopId}/ for their own shop.
+//  - Admins manage everything (camp galleries, product images, device photos).
+//  - Ownership is checked against Firestore. In production, the first deploy asks you to
+//    let Storage read Firestore (cross-service rules) — accept that prompt.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('role', '') == 'admin';
+    }
+    function ownsShop(shopId) {
+      return signedIn()
+        && request.auth.token.get('role', '') == 'shop_owner'
+        && firestore.get(/databases/(default)/documents/shops/$(shopId)).data.ownerUid == request.auth.uid;
+    }
+    function isSmallImage() {
+      return request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Shop photos: public to read (they appear on the shop page).
+    match /shops/{shopId}/{fileName} {
+      allow read: if true;
+      allow create, update: if ownsShop(shopId) && isSmallImage();
+      allow delete: if ownsShop(shopId);
+    }
+
+    // Public galleries uploaded by admins.
+    match /camps/{campId}/{fileName} {
+      allow read: if true;
+    }
+    match /products/{productId}/{fileName} {
+      allow read: if signedIn();
+    }
+    match /site/{fileName=**} {
+      allow read: if true;
+    }
+  }
+}

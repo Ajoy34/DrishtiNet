@@ -1,0 +1,220 @@
+rules_version = '2';
+
+// Security rules for Cloud Firestore.
+//
+// Principles:
+//  - Nothing is open by default. Every collection is listed below; anything else is denied.
+//  - Roles come from the Firebase Auth custom claim `role` ("user" | "shop_owner" | "admin"),
+//    never from a field the user can write.
+//  - The website is a static export on GitHub Pages: there is no server. Public forms
+//    (appointment requests, camp registrations, funding enquiries, shop applications)
+//    write straight from the browser, so THESE RULES are the validation layer: exact
+//    field lists, types, size limits, fixed status and server time. Anyone may create;
+//    nobody but the shop owner (appointments) or admin can read them back.
+//  - Spam protection: enforce Firebase App Check (reCAPTCHA v3) for Firestore in the
+//    console. Rules cannot rate-limit; App Check is what blocks scripted abuse.
+//
+// Test with: npm run test:rules   (needs Java 21; runs in GitHub Actions on every push)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ────────────────────────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
+    }
+    function role() {
+      return signedIn() ? request.auth.token.get('role', 'user') : '';
+    }
+    function isAdmin() {
+      return role() == 'admin';
+    }
+    function isShopOwner() {
+      return role() == 'shop_owner';
+    }
+    function shop(shopId) {
+      return get(/databases/$(database)/documents/shops/$(shopId)).data;
+    }
+    function ownsShop(shopId) {
+      return isShopOwner() && shop(shopId).ownerUid == request.auth.uid;
+    }
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+    function data() {
+      return request.resource.data;
+    }
+    // Exactly these keys: all `required`, plus any of `optional`.
+    function hasFields(required, optional) {
+      return data().keys().hasAll(required)
+        && data().keys().hasOnly(required.concat(optional));
+    }
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function optionalText(field, max) {
+      return !(field in data()) || data()[field] == null || text(data()[field], 0, max);
+    }
+    // Bangladeshi mobile in E.164, as produced by normaliseBdMobile().
+    function bdMobile(value) {
+      return value is string && value.matches('^[+]8801[3-9][0-9]{8}$');
+    }
+    function email(value) {
+      return value is string && value.size() <= 120 && value.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$');
+    }
+    function createdNow() {
+      return data().createdAt == request.time;
+    }
+    // A form may record who sent it only as the signed-in user.
+    function optionalSelf(field) {
+      return !(field in data()) || (signedIn() && data()[field] == request.auth.uid);
+    }
+
+    // ── Admin: full access everywhere ──────────────────────────────────
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // ── Users ──────────────────────────────────────────────────────────
+    // Created by the browser on first sign-in (always role "user"). A user may read their
+    // own profile and change only their display name. Roles come from the custom claim.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && hasFields(['role', 'createdAt'], ['name', 'email', 'phone'])
+        && data().role == 'user'
+        && createdNow()
+        && optionalText('name', 80)
+        && optionalText('email', 120)
+        && optionalText('phone', 20);
+      allow update: if signedIn() && request.auth.uid == uid
+        && changedKeys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80;
+    }
+
+    // ── Shops ──────────────────────────────────────────────────────────
+    match /shops/{shopId} {
+      // Public sees approved shops only. List queries must filter on status == "approved".
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+
+      // Owners edit their own shop, but never its approval state, ownership,
+      // public URL, counters or the denormalised next-visit field.
+      allow update: if isShopOwner()
+        && resource.data.ownerUid == request.auth.uid
+        && !changedKeys().hasAny([
+          'ownerUid', 'status', 'verified', 'slug', 'stats',
+          'nextDoctorVisit', 'createdAt', 'tradeLicenceNo', 'isDemo'
+        ]);
+      // Create / delete: admin only (shops are created when an application is approved).
+
+      // Private details (e.g. trade licence) can live here, readable by owner and admin.
+      match /private/{docId} {
+        allow read: if ownsShop(shopId);
+      }
+
+      // Visiting-doctor schedule.
+      match /doctorVisits/{visitId} {
+        allow read: if shop(shopId).status == 'approved' || ownsShop(shopId);
+        allow create, update: if ownsShop(shopId)
+          && request.resource.data.keys().hasAll(['doctor', 'date', 'startTime', 'endTime'])
+          && request.resource.data.doctor.name is string
+          && request.resource.data.doctor.bmdcRegNo is string
+          && request.resource.data.date is timestamp;
+        allow delete: if ownsShop(shopId);
+
+        // Appointment requests: anyone may send one to an approved shop.
+        // The shop owner reads them and may change only the status.
+        // The person who booked, if signed in, may read their own.
+        match /appointments/{apptId} {
+          allow create: if shop(shopId).status == 'approved'
+            && hasFields(['userName', 'phone', 'status', 'createdAt'], ['note', 'userUid'])
+            && text(data().userName, 2, 80)
+            && bdMobile(data().phone)
+            && optionalText('note', 500)
+            && data().status == 'requested'
+            && createdNow()
+            && optionalSelf('userUid');
+          allow read: if ownsShop(shopId)
+            || (signedIn() && resource.data.get('userUid', null) == request.auth.uid);
+          allow update: if ownsShop(shopId)
+            && changedKeys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.status in ['requested', 'accepted', 'declined', 'completed'];
+        }
+      }
+    }
+
+    // ── Public reference content ───────────────────────────────────────
+    match /services/{serviceKey} {
+      allow read: if true;
+    }
+    match /treatments/{treatmentKey} {
+      allow read: if true;
+    }
+    match /publications/{publicationId} {
+      allow read: if true;
+    }
+    match /locations/{docId} {
+      allow read: if true;
+    }
+    match /fundingTiers/{tierId} {
+      allow read: if true;
+    }
+
+    // ── Eye camps ──────────────────────────────────────────────────────
+    match /camps/{campId} {
+      allow read: if true;
+
+      // Registrations hold names and phone numbers: anyone may register for an upcoming
+      // camp, only admin reads them (catch-all). No NID or other sensitive data.
+      match /registrations/{regId} {
+        allow create: if get(/databases/$(database)/documents/camps/$(campId)).data.status == 'upcoming'
+          && hasFields(['name', 'phone', 'ageGroup', 'area', 'createdAt'], ['userUid'])
+          && text(data().name, 2, 80)
+          && bdMobile(data().phone)
+          && data().ageGroup in ['child', 'teen', 'adult', 'senior']
+          && text(data().area, 2, 120)
+          && createdNow()
+          && optionalSelf('userUid');
+      }
+    }
+
+    // ── Supply store ───────────────────────────────────────────────────
+    // Catalogue with wholesale prices: shop owners only.
+    match /products/{productId} {
+      allow read: if isShopOwner();
+    }
+    // Owners read their own orders. Creating orders is defined in Phase 4 (supply store);
+    // until then only admin can write them.
+    match /supplyOrders/{orderId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // ── Applications and enquiries ─────────────────────────────────────
+    // Anyone may apply. Signed-in applicants can read their own application; admin reviews.
+    // The full field list is tightened together with the form in Phase 2.
+    match /shopApplications/{applicationId} {
+      allow read: if signedIn() && resource.data.get('applicantUid', null) == request.auth.uid;
+      allow create: if data().keys().size() <= 25
+        && data().status == 'pending'
+        && createdNow()
+        && text(data().shopName, 2, 120)
+        && text(data().ownerName, 2, 80)
+        && bdMobile(data().phone)
+        && optionalSelf('applicantUid')
+        && !('reviewedBy' in data());
+    }
+    // Funding enquiries: anyone may send one; only admin reads them (catch-all).
+    match /fundingEnquiries/{enquiryId} {
+      allow create: if hasFields(['name', 'email', 'message', 'createdAt'], ['org', 'phone', 'amountRange'])
+        && text(data().name, 2, 80)
+        && email(data().email)
+        && text(data().message, 10, 2000)
+        && optionalText('org', 120)
+        && (!('phone' in data()) || data().phone == null || bdMobile(data().phone))
+        && optionalText('amountRange', 40)
+        && createdNow();
+    }
+  }
+}
