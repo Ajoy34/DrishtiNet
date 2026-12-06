@@ -9,6 +9,7 @@ import { DisplaySettings } from "./display-settings";
 import { LanguageSwitcher } from "./language-switcher";
 import { LogoMark, Wordmark } from "./logo";
 import { MobileMenu } from "./mobile-menu";
+import { NavDropdown } from "./nav-dropdown";
 import { mainNav } from "./nav-items";
 
 type Props = { locale: Locale; t: Dictionary };
@@ -16,7 +17,7 @@ type Props = { locale: Locale; t: Dictionary };
 export function SiteHeader({ locale, t }: Props) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
         <Link
           href={href(locale)}
           className="flex items-center gap-2"
@@ -26,18 +27,34 @@ export function SiteHeader({ locale, t }: Props) {
           <Wordmark locale={locale} className="text-xl" />
         </Link>
 
-        <nav aria-label={t.nav.mainNav} className="ml-2 hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {mainNav.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={href(locale, item.path)}
-                  className="rounded-md px-2.5 py-2 text-[0.95rem] whitespace-nowrap text-foreground/80 hover:bg-accent hover:text-foreground"
-                >
-                  {t.nav[item.key]}
-                </Link>
-              </li>
-            ))}
+        <nav aria-label={t.nav.mainNav} className="ml-1 hidden xl:block">
+          <ul className="flex items-center gap-0.5">
+            {mainNav.map((item) =>
+              "group" in item ? (
+                <li key={item.key}>
+                  <NavDropdown label={t.nav[item.key]}>
+                    <ul>
+                      {item.group.map((g) => (
+                        <li key={g.key}>
+                          <Link href={href(locale, g.path)} className="block rounded-md px-3 py-2.5 hover:bg-accent">
+                            {t.nav[g.key]}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavDropdown>
+                </li>
+              ) : (
+                <li key={item.key}>
+                  <Link
+                    href={href(locale, item.path)}
+                    className="rounded-md px-2 py-2 text-[0.95rem] whitespace-nowrap text-foreground/80 hover:bg-accent hover:text-foreground"
+                  >
+                    {t.nav[item.key]}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
 
@@ -60,16 +77,31 @@ export function SiteHeader({ locale, t }: Props) {
           <MobileMenu label={t.nav.menu}>
             <nav aria-label={t.nav.mainNav}>
               <ul className="flex flex-col">
-                {mainNav.map((item) => (
-                  <li key={item.key}>
-                    <Link
-                      href={href(locale, item.path)}
-                      className="block rounded-md px-3 py-3 text-base hover:bg-accent"
-                    >
-                      {t.nav[item.key]}
-                    </Link>
-                  </li>
-                ))}
+                {mainNav.map((item) =>
+                  "group" in item ? (
+                    <li key={item.key} className="my-1 rounded-lg bg-secondary/60 py-1">
+                      <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t.nav[item.key]}</p>
+                      <ul>
+                        {item.group.map((g) => (
+                          <li key={g.key}>
+                            <Link href={href(locale, g.path)} className="block rounded-md px-3 py-2.5 text-base hover:bg-accent">
+                              {t.nav[g.key]}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ) : (
+                    <li key={item.key}>
+                      <Link
+                        href={href(locale, item.path)}
+                        className="block rounded-md px-3 py-3 text-base hover:bg-accent"
+                      >
+                        {t.nav[item.key]}
+                      </Link>
+                    </li>
+                  ),
+                )}
                 <li className="mt-2 border-t pt-2">
                   <Link
                     href={href(locale, "/partner")}

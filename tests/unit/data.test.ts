@@ -49,9 +49,12 @@ describe("opening hours (Bangladesh time)", () => {
 
 describe("citations", () => {
   const paper = publications[0];
-  it("uses a visible placeholder until authors are supplied", () => {
-    expect(toBibtex(paper)).toContain("[AUTHOR LIST]");
-    expect(toApa(paper)).toMatch(/^\[AUTHOR LIST\] \(2026\)\. BD Eye-Doc/);
+  it("cites the BD Eye-Doc authors", () => {
+    expect(toApa(paper)).toMatch(/^Dhar, A\. S\., Rayhan, M\. A\. S\., Khatun, M\., & Das, B\. \(2026\)\. BD Eye-Doc/);
+    expect(toBibtex(paper)).toContain("author    = {Ajoy Shutra Dhar and Md Abu Sayeb Rayhan and Mahmuda Khatun and Bishwa Das}");
+  });
+  it("uses a visible placeholder when authors are missing", () => {
+    expect(toBibtex({ ...paper, authors: [] })).toContain("[AUTHOR LIST]");
   });
   it("formats authors for APA and BibTeX", () => {
     const p = { ...paper, authors: ["Ayesha Rahman", "Karim Uddin Ahmed"] };

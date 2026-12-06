@@ -13,7 +13,7 @@
     "research": "Research",
     "device": "Our device",
     "supportUs": "Support us",
-    "partner": "List your shop",
+    "partner": "Collaborate with us",
     "about": "About us",
     "contact": "Contact",
     "privacy": "Privacy policy",
@@ -27,9 +27,11 @@
     "mainNav": "Main navigation",
     "dashboard": "Dashboard",
     "eyeTests": "Eye tests",
-    "glassesGuide": "Glasses guide",
+    "glassesGuide": "Glasses & prescription",
     "mart": "DrishtiMart",
-    "nearMe": "Near me"
+    "nearMe": "Near me",
+    "eyeInfo": "Eye guides",
+    "symptomHelper": "Eye problem helper"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -43,7 +45,7 @@
     "heroTitle": "Clear sight for every child and family in Bangladesh",
     "heroSubtitle": "Find trusted eye shops, eye hospitals and visiting doctors near you, order affordable glasses on DrishtiMart, and join free eye camps.",
     "ctaFindShop": "Find an eye shop near me",
-    "ctaListShop": "List your shop",
+    "ctaListShop": "Collaborate with us",
     "searchTitle": "Find an eye shop",
     "searchDistrict": "District",
     "searchService": "Service",
@@ -119,7 +121,13 @@
     "martBody": "Glasses, lenses, contact lenses and eye-care products at fair prices. Order online, pay cash on delivery.",
     "martCta": "Visit DrishtiMart",
     "photoNote": "Photos are illustrative (Unsplash). Our own camp photos are coming.",
-    "photoCredit": "Photo"
+    "photoCredit": "Photo",
+    "guidesTitle": "Understand your eyes",
+    "guidesIntro": "Free, plain-language guides in Bangla and English.",
+    "guideHelper": "Answer a few questions to learn what may be causing your eye problem and which eye doctor to see.",
+    "guideTests": "Snellen chart, autorefractor, slit lamp, OCT and more: what each test checks, who needs it and when.",
+    "guideGlasses": "Types of glasses and lenses, Bangladesh prices, who should wear what, and how to read your prescription (−, +, SPH, CYL).",
+    "guideOpen": "Open"
   },
   "footer": {
     "tagline": "A network of eye shops across Bangladesh.",
@@ -330,7 +338,7 @@
     "doi": "DOI",
     "authors": "Authors",
     "authorsPending": "Author list to be added.",
-    "abstract": "Summary",
+    "abstract": "Abstract",
     "abstractPending": "A plain-language summary of the paper will be added here. Until then, please read the paper on IEEE Xplore.",
     "readOnIeee": "Read on IEEE Xplore",
     "copyBibtex": "Copy BibTeX",
@@ -339,15 +347,17 @@
     "citation": "Cite this paper",
     "pipelineTitle": "How BD Eye-Doc works, in brief",
     "pipeline": {
-      "image": "Eye image",
-      "cv": "Computer vision model",
-      "chat": "Conversational AI",
-      "result": "Screening result"
+      "image": "Fundus (retina) photo",
+      "cv": "MobileNetV3 + EfficientNet model",
+      "chat": "Llama 3.2 chat in Bangla and English",
+      "result": "Screening result and next steps"
     },
-    "pipelineNote": "Simplified overview. A detailed diagram from the paper will be added.",
+    "pipelineNote": "Simplified overview based on the paper's abstract.",
     "screeningNote": "Screening is not diagnosis: anyone flagged should see an eye doctor.",
     "more": "Other publications",
-    "moreSoon": "More publications will be listed here."
+    "moreSoon": "More publications will be listed here.",
+    "abstractOriginal": "Original abstract (English)",
+    "keyResults": "Key results"
   },
   "device": {
     "label": "Research prototype. Not yet approved for clinical diagnosis.",
@@ -447,7 +457,7 @@
     "contactTitle": "Talk to us directly"
   },
   "partner": {
-    "title": "List your shop on DrishtiNet",
+    "title": "Collaborate with DrishtiNet",
     "intro": "Join a network of eye shops across Bangladesh. Reach more customers, show your visiting-doctor schedule, and buy frames, lenses and equipment from us.",
     "benefitsTitle": "What you get",
     "benefits": {
@@ -939,7 +949,10 @@
       "hospital": "Eye hospital"
     },
     "whereNote": "This is a general guide; equipment differs from place to place. Call before you go.",
-    "findShop": "Find an eye shop or a visiting doctor near you"
+    "findShop": "Find an eye shop or a visiting doctor near you",
+    "who": "Best for",
+    "quickTitle": "At a glance: which test, for whom, when",
+    "colTest": "Test"
   },
   "glasses": {
     "title": "Glasses guide: choosing, reading your prescription, prices",
@@ -1097,5 +1110,13 @@
     "isSample": "Sample listing",
     "order": "Position",
     "prescription": "Prescription"
+  },
+  "helper": {
+    "title": "Eye problem helper",
+    "intro": "Tell us what you notice. We explain what it commonly means, how soon to go, and which kind of eye doctor to see.",
+    "disclaimer": "This helper gives general information about common eye problems. It cannot examine your eyes and is not a diagnosis. If you are worried, see an eye doctor.",
+    "howTitle": "How this helper works",
+    "howBody": "It first checks for danger signs that need an eye hospital today. Then it matches your answers to common eye problems using fixed rules written by the DrishtiNet team for review by eye doctors, and suggests how soon to go and which kind of eye professional to see. It runs on your phone; nothing is sent anywhere. Our research on AI eye screening, BD Eye-Doc, studies how this can go further with eye photos and chat.",
+    "researchLink": "Our BD Eye-Doc research"
   }
 }

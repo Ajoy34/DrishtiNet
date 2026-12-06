@@ -1,4 +1,5 @@
 import { BadgeCheck, Banknote, PhoneCall, Stethoscope } from "lucide-react";
+import { MartBanners, MartInfo } from "@/components/mart/mart-ads";
 import { MartStore } from "@/components/mart/mart-store";
 import { Photo } from "@/components/site/photo";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -41,8 +42,12 @@ export default async function MartPage() {
           <Photo name="glassesRack" locale={locale} ratio={4 / 3} priority creditLabel={t.home.photoCredit} className="hidden rounded-3xl shadow-xl md:block" />
         </div>
       </section>
-      <div className="mx-auto max-w-6xl px-4 pb-16">
+      <div className="mx-auto max-w-6xl space-y-12 px-4 pb-16">
+        <div className="pt-8">
+          <MartBanners locale={locale} />
+        </div>
         <MartStore locale={locale} t={{ mart: m, forms: t.forms, common: t.common }} builtSlugs={built.map((s) => s.slug)} />
+        <MartInfo locale={locale} />
       </div>
     </>
   );

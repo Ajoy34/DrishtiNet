@@ -67,14 +67,44 @@ export default async function ResearchPage() {
               </dd>
             </div>
           </dl>
-          <div>
-            <h3 className="mb-2 font-semibold">{r.abstract}</h3>
-            {featured.abstract ? <p>{featured.abstract}</p> : <Notice variant="placeholder">{r.abstractPending}</Notice>}
+          {featured.keyResults?.length ? (
+            <div>
+              <h3 className="mb-3 font-semibold">{r.keyResults}</h3>
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {featured.keyResults.map((k) => (
+                  <li key={k.value} className="rounded-xl border-2 border-primary/20 bg-secondary p-4">
+                    <p className="text-2xl font-bold text-primary tabular-nums" lang="en">
+                      {k.value}
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">{k.label[locale]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <div className="space-y-3">
+            <h3 className="font-semibold">{r.abstract}</h3>
+            {featured.abstract ? (
+              <>
+                {locale === "bn" && featured.abstractBn ? <p>{featured.abstractBn}</p> : null}
+                {locale === "bn" && featured.abstractBn ? (
+                  <p className="text-sm font-semibold text-muted-foreground">{r.abstractOriginal}</p>
+                ) : null}
+                <blockquote className="border-l-4 border-primary/40 pl-4 text-foreground/90" lang="en">
+                  {featured.abstract}
+                </blockquote>
+              </>
+            ) : (
+              <Notice variant="placeholder">{r.abstractPending}</Notice>
+            )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href={doiUrl(featured.doi)} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
+            <a href={featured.ieeeUrl ?? doiUrl(featured.doi)} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
               <ExternalLink aria-hidden="true" />
               {r.readOnIeee}
+            </a>
+            <a href={doiUrl(featured.doi)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
+              DOI
             </a>
           </div>
           <div className="space-y-3 border-t pt-6">

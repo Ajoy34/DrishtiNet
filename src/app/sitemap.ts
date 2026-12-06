@@ -13,6 +13,7 @@ const pages = [
   "/mart",
   "/doctor-visits",
   "/eye-health",
+  "/eye-check",
   "/eye-tests",
   "/glasses-guide",
   "/treatments",

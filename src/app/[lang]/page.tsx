@@ -5,6 +5,7 @@ import {
   Glasses,
   HandHeart,
   MapPin,
+  MessagesSquare,
   Microscope,
   Navigation,
   ScanEye,
@@ -195,6 +196,40 @@ export default async function HomePage() {
                     <ArrowRight aria-hidden="true" className="size-4 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
                   </span>
                   <span className="mt-1 block text-muted-foreground">{h.services[key].body}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── Eye guides ───────────────────────────────────────────────────── */}
+      <section aria-labelledby="guides" className="mx-auto max-w-6xl px-4 pb-16">
+        <Reveal>
+          <h2 id="guides" className="text-center text-3xl font-bold text-primary md:text-4xl">
+            {h.guidesTitle}
+          </h2>
+          <p className="mt-2 mb-8 text-center text-lg text-muted-foreground">{h.guidesIntro}</p>
+        </Reveal>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {(
+            [
+              { path: "/eye-check", title: t.nav.symptomHelper, body: h.guideHelper, Icon: MessagesSquare, tone: "from-primary to-teal-600 text-primary-foreground" },
+              { path: "/eye-tests", title: t.nav.eyeTests, body: h.guideTests, Icon: Microscope, tone: "from-sky-50 to-sky-100 text-foreground" },
+              { path: "/glasses-guide", title: t.nav.glassesGuide, body: h.guideGlasses, Icon: Glasses, tone: "from-amber-50 to-amber-100 text-foreground" },
+            ] as const
+          ).map(({ path, title, body, Icon, tone }, i) => (
+            <Reveal as="li" key={path} delay={i * 80}>
+              <Link
+                href={`${href(locale, path)}/`}
+                className={`group flex h-full flex-col gap-3 rounded-2xl bg-gradient-to-br p-6 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg ${tone}`}
+              >
+                <Icon aria-hidden="true" className="size-9 transition group-hover:scale-110" />
+                <span className="text-xl font-bold">{title}</span>
+                <span className="flex-1 opacity-85">{body}</span>
+                <span className="inline-flex items-center gap-1 font-semibold">
+                  {h.guideOpen}
+                  <ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-1" />
                 </span>
               </Link>
             </Reveal>

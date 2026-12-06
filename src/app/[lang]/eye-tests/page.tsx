@@ -35,19 +35,51 @@ export default async function EyeTestsPage() {
           </ul>
         </section>
 
+        <section aria-labelledby="glance">
+          <SectionTitle id="glance">{e.quickTitle}</SectionTitle>
+          <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead className="bg-secondary text-left">
+                <tr>
+                  <th className="p-3 font-semibold">{e.colTest}</th>
+                  <th className="p-3 font-semibold">{e.who}</th>
+                  <th className="p-3 font-semibold">{e.when}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {eyeTestGroups.flatMap((g) => g.tests).map((test) => (
+                  <tr key={test.id} className="border-t align-top">
+                    <td className="p-3 font-medium">
+                      <a href={`#${test.id}`} className="text-primary underline-offset-4 hover:underline">
+                        {test.name[locale]}
+                      </a>
+                    </td>
+                    <td className="p-3">{test.who[locale]}</td>
+                    <td className="p-3 text-muted-foreground">{test.when[locale]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {eyeTestGroups.map((group) => (
           <section key={group.id} aria-labelledby={`g-${group.id}`}>
             <SectionTitle id={`g-${group.id}`}>{group.title[locale]}</SectionTitle>
             <ul className="space-y-4">
               {group.tests.map((test) => (
-                <li key={test.id} id={test.id} className="space-y-3 rounded-xl border bg-card p-5 shadow-sm">
+                <li key={test.id} id={test.id} className="scroll-mt-24 space-y-3 rounded-xl border bg-card p-5 shadow-sm">
                   <h3 className="text-lg font-semibold">
                     {test.name[locale]} <span className="text-sm font-normal text-muted-foreground" lang="en">({test.device})</span>
                   </h3>
-                  <dl className="grid gap-4 md:grid-cols-3">
+                  <dl className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                     <div>
                       <dt className="text-sm font-semibold text-primary">{e.what}</dt>
                       <dd className="mt-1">{test.what[locale]}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-semibold text-primary">{e.who}</dt>
+                      <dd className="mt-1">{test.who[locale]}</dd>
                     </div>
                     <div>
                       <dt className="text-sm font-semibold text-primary">{e.when}</dt>

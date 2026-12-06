@@ -28,7 +28,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
       >
         <Menu className="size-6" aria-hidden="true" />
       </summary>
-      <div className="absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-xl border bg-popover p-2 shadow-lg">
+      <div className="absolute right-0 mt-2 max-h-[calc(100dvh-5rem)] w-[min(18rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border bg-popover p-2 shadow-lg">
         {children}
       </div>
     </details>

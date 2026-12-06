@@ -14,6 +14,8 @@ export type EyeTest = {
   /** English device name, shown in brackets on the Bangla page too. */
   device: string;
   what: Bilingual;
+  /** Who the test is best for. */
+  who: Bilingual;
   when: Bilingual;
   how: Bilingual;
   availability: Availability[];
@@ -34,6 +36,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "How clearly you see at a distance (visual acuity), for example 6/6.",
           bn: "দূরের জিনিস কতটা পরিষ্কার দেখেন (ভিজ্যুয়াল অ্যাকুইটি), যেমন ৬/৬।",
         },
+        who: {
+          en: "Everyone, from school-age children to older adults; drivers.",
+          bn: "সবার জন্য: স্কুলপড়ুয়া শিশু থেকে বয়স্ক, এবং চালকদের।",
+        },
         when: {
           en: "At every eye check: when distance looks blurry, for school children, and before driving tests.",
           bn: "প্রতিটি চোখ পরীক্ষায়: দূরের জিনিস ঝাপসা লাগলে, স্কুলের শিশুদের জন্য, এবং ড্রাইভিং পরীক্ষার আগে।",
@@ -51,6 +57,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
         what: {
           en: "A quick first estimate of your glasses power (refractive error), measured by a machine.",
           bn: "মেশিনের মাধ্যমে চশমার পাওয়ারের (রিফ্র্যাক্টিভ এরর) একটি দ্রুত প্রাথমিক হিসাব।",
+        },
+        who: {
+          en: "Children about 5 and older and adults who need glasses or a power check.",
+          bn: "প্রায় ৫ বছরের বেশি বয়সী শিশু ও প্রাপ্তবয়স্ক, যাদের চশমা লাগে বা পাওয়ার যাচাই দরকার।",
         },
         when: {
           en: "Usually the first step when you need new glasses or your power may have changed.",
@@ -70,6 +80,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "The final glasses power, chosen with your answers about which lens looks clearer.",
           bn: "চশমার চূড়ান্ত পাওয়ার, কোন লেন্সে বেশি পরিষ্কার দেখছেন সেই উত্তরের ভিত্তিতে।",
         },
+        who: {
+          en: "Older children and adults who can say which lens looks clearer.",
+          bn: "বড় শিশু ও প্রাপ্তবয়স্ক, যারা বলতে পারেন কোন লেন্সে বেশি পরিষ্কার দেখছেন।",
+        },
         when: {
           en: "Every time a prescription for glasses is written.",
           bn: "প্রতিবার চশমার প্রেসক্রিপশন লেখার সময়।",
@@ -88,9 +102,13 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "Glasses power measured from the light reflected by the eye, without needing your answers.",
           bn: "চোখ থেকে ফিরে আসা আলো দেখে চশমার পাওয়ার মাপা, রোগীর উত্তর ছাড়াই।",
         },
+        who: {
+          en: "Babies, young children and anyone who cannot answer easily.",
+          bn: "শিশু, ছোট বাচ্চা এবং যারা সহজে উত্তর দিতে পারেন না।",
+        },
         when: {
-          en: "For young children and anyone who cannot easily say which lens is clearer.",
-          bn: "ছোট শিশু এবং যারা সহজে বলতে পারেন না কোন লেন্সে পরিষ্কার দেখছেন, তাদের জন্য।",
+          en: "When a child's glasses power is needed, often after eye drops that relax focusing for an accurate result.",
+          bn: "শিশুর চশমার পাওয়ার জানতে হলে, সঠিক ফলের জন্য প্রায়ই ফোকাস শিথিল করার ড্রপ দেওয়ার পর।",
         },
         how: {
           en: "The examiner shines a small light into each eye from about an arm's length while you look at a distant target. Children sometimes get eye drops first.",
@@ -105,6 +123,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
         what: {
           en: "The power of the glasses you already wear.",
           bn: "আপনার বর্তমান চশমার পাওয়ার।",
+        },
+        who: {
+          en: "Anyone who already wears glasses.",
+          bn: "যারা ইতিমধ্যে চশমা পরেন।",
         },
         when: {
           en: "When you bring your old glasses to compare with a new test, or to copy a lost prescription.",
@@ -130,6 +152,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "A magnified view of the eyelids, cornea, iris and lens: shows cataract, infection, injury or a foreign body.",
           bn: "চোখের পাতা, কর্নিয়া, আইরিস ও লেন্স বড় করে দেখা: ছানি, সংক্রমণ, আঘাত বা চোখে কিছু পড়লে ধরা পড়ে।",
         },
+        who: {
+          en: "Anyone with a red, painful or injured eye; older adults with cloudy vision.",
+          bn: "চোখ লাল, ব্যথা বা আঘাত পাওয়া যে কেউ; ঝাপসা দৃষ্টির বয়স্ক মানুষ।",
+        },
         when: {
           en: "Red or painful eye, something in the eye, suspected cataract, and before or after eye surgery.",
           bn: "চোখ লাল বা ব্যথা, চোখে কিছু পড়া, ছানির সন্দেহ, এবং চোখের অপারেশনের আগে-পরে।",
@@ -147,6 +173,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
         what: {
           en: "The retina, optic nerve and blood vessels at the back of the eye.",
           bn: "চোখের পেছনের রেটিনা, অপটিক নার্ভ ও রক্তনালী।",
+        },
+        who: {
+          en: "Adults with diabetes or high blood pressure; anyone having a full eye check.",
+          bn: "ডায়াবেটিস বা উচ্চ রক্তচাপ আছে এমন প্রাপ্তবয়স্ক; পূর্ণাঙ্গ চোখ পরীক্ষা করাচ্ছেন এমন যে কেউ।",
         },
         when: {
           en: "Part of a full eye examination, and for headaches with vision problems, diabetes or high blood pressure.",
@@ -166,9 +196,13 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "A photo of the retina that can be stored and compared over time.",
           bn: "রেটিনার ছবি, যা সংরক্ষণ করে সময়ের সঙ্গে তুলনা করা যায়।",
         },
+        who: {
+          en: "People with diabetes or high blood pressure, and anyone with a retina problem.",
+          bn: "ডায়াবেটিস বা উচ্চ রক্তচাপের রোগী, এবং রেটিনার সমস্যা আছে এমন যে কেউ।",
+        },
         when: {
-          en: "Regular checks for people with diabetes or high blood pressure, and to follow retina problems.",
-          bn: "ডায়াবেটিস বা উচ্চ রক্তচাপ থাকলে নিয়মিত পরীক্ষায়, এবং রেটিনার সমস্যা পর্যবেক্ষণে।",
+          en: "Once a year with diabetes, and whenever a doctor wants to compare the retina over time.",
+          bn: "ডায়াবেটিস থাকলে বছরে একবার, এবং চিকিৎসক সময়ের সঙ্গে রেটিনা মিলিয়ে দেখতে চাইলে।",
         },
         how: {
           en: "You look into the camera and see a flash. It takes seconds; drops are sometimes used first. Screening research such as BD Eye-Doc works with images like these.",
@@ -183,6 +217,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
         what: {
           en: "A detailed cross-section scan of the retina and optic nerve layers.",
           bn: "রেটিনা ও অপটিক নার্ভের স্তরগুলোর বিস্তারিত ক্রস-সেকশন স্ক্যান।",
+        },
+        who: {
+          en: "Adults with macular, diabetic eye or glaucoma problems, when a doctor asks for it.",
+          bn: "ম্যাকুলা, ডায়াবেটিসজনিত চোখের রোগ বা গ্লুকোমার রোগী, চিকিৎসক বললে।",
         },
         when: {
           en: "When a doctor needs detail on the retina or optic nerve, for example macular problems, diabetic eye disease or glaucoma.",
@@ -208,9 +246,13 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "The pressure inside the eye (intraocular pressure), an important check for glaucoma.",
           bn: "চোখের ভেতরের চাপ (ইন্ট্রাওকুলার প্রেশার), গ্লুকোমা শনাক্তের গুরুত্বপূর্ণ পরীক্ষা।",
         },
+        who: {
+          en: "Adults over 40, families with glaucoma, long-term steroid users.",
+          bn: "৪০ বছরের বেশি বয়সী, পরিবারে গ্লুকোমা থাকলে, দীর্ঘদিন স্টেরয়েড ব্যবহারকারী।",
+        },
         when: {
-          en: "Adults over 40, anyone with glaucoma in the family, and people using steroid medicines for a long time.",
-          bn: "৪০ বছরের বেশি বয়সী, পরিবারে গ্লুকোমা থাকলে, এবং দীর্ঘদিন স্টেরয়েড ওষুধ ব্যবহার করলে।",
+          en: "At every full eye check from age 40, and at each glaucoma follow-up visit.",
+          bn: "৪০ বছর বয়স থেকে প্রতিটি পূর্ণাঙ্গ চোখ পরীক্ষায়, এবং গ্লুকোমার প্রতিটি ফলো-আপে।",
         },
         how: {
           en: "Some machines blow a short puff of air at the eye; others touch it gently after numbing drops. Quick and not painful.",
@@ -226,9 +268,13 @@ export const eyeTestGroups: EyeTestGroup[] = [
           en: "How much you can see around you while looking straight ahead (peripheral vision).",
           bn: "সোজা তাকিয়ে থাকা অবস্থায় চারপাশের কতটুকু দেখতে পান (পেরিফেরাল ভিশন)।",
         },
+        who: {
+          en: "People with glaucoma or suspected glaucoma; some nerve conditions.",
+          bn: "গ্লুকোমা বা গ্লুকোমার সন্দেহ আছে এমন রোগী; কিছু স্নায়ুর সমস্যায়।",
+        },
         when: {
-          en: "Glaucoma checks and follow-up, and some nerve or brain conditions that affect vision.",
-          bn: "গ্লুকোমা পরীক্ষা ও ফলো-আপ, এবং দৃষ্টির ওপর প্রভাব ফেলে এমন কিছু স্নায়ু বা মস্তিষ্কের সমস্যায়।",
+          en: "When glaucoma is suspected, at follow-ups as the doctor advises, and for some nerve or brain conditions that affect vision.",
+          bn: "গ্লুকোমার সন্দেহ হলে, চিকিৎসকের পরামর্শমতো ফলো-আপে, এবং দৃষ্টির ওপর প্রভাব ফেলে এমন কিছু স্নায়ু বা মস্তিষ্কের সমস্যায়।",
         },
         how: {
           en: "You look at a centre point and press a button whenever you notice a small light at the side. One eye at a time, about 5–10 minutes each.",
@@ -243,6 +289,10 @@ export const eyeTestGroups: EyeTestGroup[] = [
         what: {
           en: "The curve of the cornea (the clear front of the eye).",
           bn: "কর্নিয়ার (চোখের সামনের স্বচ্ছ অংশ) বাঁক বা বক্রতা।",
+        },
+        who: {
+          en: "Contact-lens users, people with astigmatism, and before cataract or LASIK surgery.",
+          bn: "কন্টাক্ট লেন্স ব্যবহারকারী, অ্যাস্টিগমাটিজম আছে এমন ব্যক্তি, এবং ছানি বা ল্যাসিক অপারেশনের আগে।",
         },
         when: {
           en: "Before fitting contact lenses, checking astigmatism, and before cataract or refractive surgery.",
