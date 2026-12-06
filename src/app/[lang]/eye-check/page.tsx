@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { BookOpenCheck, Glasses, Microscope } from "lucide-react";
+import { EyeCheckModes } from "@/components/guides/eye-chat-ai";
 import { EyeCheckChat } from "@/components/guides/eye-check-chat";
 import { Notice } from "@/components/site/notice";
 import { PageBody, PageHeader, SectionTitle } from "@/components/site/page-header";
 import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { aiChatEnabled } from "@/lib/ai/config";
 import { metadataFor } from "@/lib/metadata";
 
 export const generateMetadata = metadataFor("/eye-check", (t) => [t.helper.title, t.helper.intro]);
@@ -26,7 +28,7 @@ export default async function EyeCheckPage() {
           <p className="text-xs">{t.guides.draft}</p>
         </Notice>
 
-        <EyeCheckChat locale={locale} />
+        {aiChatEnabled ? <EyeCheckModes locale={locale} guided={<EyeCheckChat locale={locale} />} /> : <EyeCheckChat locale={locale} />}
 
         <section aria-labelledby="how">
           <SectionTitle id="how">{h.howTitle}</SectionTitle>

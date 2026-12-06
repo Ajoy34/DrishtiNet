@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/format";
 import { fill } from "@/lib/utils";
 
 /** Date the legal drafts were last edited. Update when the text changes. */
-const LEGAL_UPDATED = "2026-12-05";
+const LEGAL_UPDATED = "2026-12-06";
 
 export function LegalPage({
   locale,

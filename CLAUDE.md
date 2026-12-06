@@ -54,6 +54,11 @@ Build in phases (§8) and stop for review after each. Current status: **Phase 4 
   Sample listings are flagged `isSample` and badged. No medicines are listed: medicine requests go to the
   `enquiries` inbox (topic `medicine`) for a licensed pharmacy partner. "Most affordable" is not claimed.
 
+## Eye-problem helper and AI chat (/eye-check)
+- Guided questions: rule-based, `src/content/eye-check.ts` (`assess`), tests in `tests/unit/eye-check.test.ts`. Draft until an eye doctor reviews it.
+- AI chat: Firebase AI Logic, Gemini Developer API (free tier, Spark). Code in `src/lib/ai/eye-chat.ts` (system prompt, local danger-word check, error mapping) and `src/components/guides/eye-chat-ai.tsx`. Shown only when `NEXT_PUBLIC_GEMINI_MODEL` is set (`.env.production`: `gemini-3.5-flash-lite`; check https://firebase.google.com/docs/ai-logic/models for retirements).
+- AI Logic enforces App Check. Web app registered with reCAPTCHA Enterprise ("Fraud Defense") key `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY`, allowed domain ajoy34.github.io only, so the AI chat fails on localhost unless an App Check debug token is added. AI monitoring is off (no chat logging); privacy policy has an "AI eye chat" section.
+
 ## Stack facts that differ from the spec or from older Next.js
 - **Next.js 16.5.** Read `node_modules/next/dist/docs/` before using an API you have not checked.
 - **i18n uses Next's built-in pattern, not `next-intl`**: routes live under `src/app/[lang]/`, `getDictionary()` / `getLocale()` in `src/i18n/dictionaries.ts` read the locale with `next/root-params`. Client components receive strings as props.

@@ -437,3 +437,66 @@ export function assess(a: Answers, limit = 3): Match[] {
   }
   return out.sort((x, y) => y.score - x.score || rank[y.urgency] - rank[x.urgency]).slice(0, limit);
 }
+
+/** Words used by the AI chat (src/components/guides/eye-chat-ai.tsx). */
+export const aiUi = {
+  tabAi: { en: "Ask in your own words (AI)", bn: "নিজের ভাষায় জিজ্ঞেস করুন (এআই)" },
+  tabGuided: { en: "Guided questions", bn: "ধাপে ধাপে প্রশ্ন" },
+  beta: { en: "Beta", bn: "পরীক্ষামূলক" },
+  hello: {
+    en: "Hello! Tell me what is happening with your eyes, in Bangla or English. I will explain common causes, how soon to go, and which eye doctor to see. I am an AI, not a doctor.",
+    bn: "হ্যালো! আপনার চোখে কী হচ্ছে বাংলা বা ইংরেজিতে লিখুন। আমি সাধারণ কারণ, কত দ্রুত যাওয়া উচিত আর কোন চক্ষু চিকিৎসক দেখাবেন তা বুঝিয়ে বলব। আমি এআই, ডাক্তার নই।",
+  },
+  examples: {
+    en: [
+      "My eyes are red and itchy",
+      "My child cannot read the school board",
+      "I have diabetes. How often should I check my eyes?",
+      "What does −2.50 on my prescription mean?",
+    ],
+    bn: [
+      "আমার চোখ লাল আর চুলকায়",
+      "আমার বাচ্চা স্কুলের বোর্ডের লেখা দেখতে পায় না",
+      "আমার ডায়াবেটিস আছে, কতদিন পর পর চোখ দেখাব?",
+      "প্রেসক্রিপশনে −২.৫০ মানে কী?",
+    ],
+  },
+  placeholder: { en: "Type your eye problem…", bn: "চোখের সমস্যা লিখুন…" },
+  send: { en: "Send", bn: "পাঠান" },
+  you: { en: "You", bn: "আপনি" },
+  limit: {
+    en: "You have reached the question limit for this chat. Start again, or use the guided questions.",
+    bn: "এই চ্যাটে প্রশ্নের সীমা শেষ। আবার শুরু করুন, অথবা ধাপে ধাপে প্রশ্ন ব্যবহার করুন।",
+  },
+  dangerTitle: { en: "This may be an emergency", bn: "এটি জরুরি হতে পারে" },
+  dangerBody: {
+    en: "Sudden loss of sight, an eye injury, chemicals in the eye, a curtain over vision or severe pain need an eye hospital today. For chemicals, rinse with clean water for 15 minutes first.",
+    bn: "হঠাৎ দৃষ্টি চলে যাওয়া, চোখে আঘাত, রাসায়নিক পড়া, দৃষ্টির ওপর পর্দা বা তীব্র ব্যথায় আজই চক্ষু হাসপাতালে যান। রাসায়নিক পড়লে আগে ১৫ মিনিট পরিষ্কার পানি দিয়ে ধুয়ে নিন।",
+  },
+  notice: {
+    en: "AI answers can be wrong and are not a diagnosis. What you type is sent to Google's Gemini service to get a reply and is not saved by DrishtiNet. Do not type your name, phone number or address.",
+    bn: "এআই-এর উত্তর ভুল হতে পারে এবং এটি রোগ নির্ণয় নয়। উত্তর পেতে আপনার লেখা গুগলের Gemini সেবায় পাঠানো হয়; দৃষ্টিনেট তা সংরক্ষণ করে না। নাম, ফোন নম্বর বা ঠিকানা লিখবেন না।",
+  },
+  errors: {
+    off: {
+      en: "The AI chat is not available right now. Please use the guided questions.",
+      bn: "এআই চ্যাট এখন চালু নেই। অনুগ্রহ করে ধাপে ধাপে প্রশ্ন ব্যবহার করুন।",
+    },
+    quota: {
+      en: "Too many people are using the AI chat right now. Please try again in a minute, or use the guided questions.",
+      bn: "এখন অনেকে এআই চ্যাট ব্যবহার করছেন। এক মিনিট পর আবার চেষ্টা করুন, অথবা ধাপে ধাপে প্রশ্ন ব্যবহার করুন।",
+    },
+    blocked: {
+      en: "I could not answer that. Please rephrase your question about your eyes.",
+      bn: "এর উত্তর দিতে পারিনি। চোখ নিয়ে আপনার প্রশ্নটি অন্যভাবে লিখুন।",
+    },
+    network: {
+      en: "No internet connection. Check your connection and try again.",
+      bn: "ইন্টারনেট সংযোগ নেই। সংযোগ দেখে আবার চেষ্টা করুন।",
+    },
+    other: {
+      en: "Something went wrong. Please try again, or use the guided questions.",
+      bn: "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা ধাপে ধাপে প্রশ্ন ব্যবহার করুন।",
+    },
+  },
+};

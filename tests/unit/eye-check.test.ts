@@ -50,3 +50,27 @@ describe("eye-check helper", () => {
     }
   });
 });
+
+import { hasDangerSign, classifyAiError } from "@/lib/ai/eye-chat";
+
+describe("AI chat safety net", () => {
+  it.each([
+    "I suddenly lost vision in my left eye",
+    "lime went into my child's eye",
+    "there is a curtain over my vision",
+    "হঠাৎ এক চোখে দেখতে পাচ্ছি না",
+    "চোখে চুন পড়েছে",
+    "খেলতে গিয়ে চোখে আঘাত লেগেছে",
+  ])("flags danger: %s", (t) => expect(hasDangerSign(t)).toBe(true));
+
+  it.each(["My eyes are red and itchy", "আমার বাচ্চা বোর্ডের লেখা দেখতে পায় না", "What does -2.50 mean?"])(
+    "does not flag: %s",
+    (t) => expect(hasDangerSign(t)).toBe(false),
+  );
+
+  it("classifies SDK errors", () => {
+    expect(classifyAiError({ code: "AI/api-not-enabled", message: "x" })).toBe("off");
+    expect(classifyAiError(new Error("[429] Resource exhausted"))).toBe("quota");
+    expect(classifyAiError(new TypeError("Failed to fetch"))).toBe("network");
+  });
+});

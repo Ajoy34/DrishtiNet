@@ -567,6 +567,10 @@
           "p": "We use Google Firebase. Data may be stored on servers outside Bangladesh."
         },
         {
+          "h": "AI eye chat",
+          "p": "If you use the AI eye chat, what you type is sent through Google Firebase to Google's Gemini service to write a reply. DrishtiNet does not save the conversation; it is cleared when you leave the page. Google's terms for the Gemini API apply, and on its free tier Google may use what you type to improve its services. Please do not type your name, phone number, address or other personal details."
+        },
+        {
           "h": "How long we keep it",
           "p": "[TO BE DECIDED] We keep form submissions only as long as needed and delete them after that period."
         },

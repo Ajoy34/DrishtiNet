@@ -20,16 +20,29 @@ const firebaseConfig = {
 };
 
 const appCheckSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY;
+/** reCAPTCHA Enterprise ("Fraud Defense") key: preferred, since reCAPTCHA classic is deprecated. */
+const appCheckEnterpriseKey = process.env.NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY;
+
+let appCheckReady: Promise<void> = Promise.resolve();
+
+/** Resolves once App Check (if configured) is initialised; await before calling AI Logic. */
+export const whenAppCheckReady = () => appCheckReady;
 
 export function getFirebaseApp(): FirebaseApp {
   if (getApps().length) return getApp();
   const app = initializeApp(firebaseConfig);
   // App Check proves requests come from this site (blocks scripted spam on the public forms).
   // Loaded lazily and only when a site key is configured; the emulators do not need it.
-  if (appCheckSiteKey && !useEmulators && typeof window !== "undefined") {
-    void import("firebase/app-check").then(({ initializeAppCheck, ReCaptchaV3Provider }) =>
-      initializeAppCheck(app, { provider: new ReCaptchaV3Provider(appCheckSiteKey), isTokenAutoRefreshEnabled: true }),
-    );
+  // App Check also lets the AI eye chat through, since Firebase AI Logic enforces it.
+  if ((appCheckEnterpriseKey || appCheckSiteKey) && !useEmulators && typeof window !== "undefined") {
+    appCheckReady = import("firebase/app-check").then(({ initializeAppCheck, ReCaptchaEnterpriseProvider, ReCaptchaV3Provider }) => {
+      initializeAppCheck(app, {
+        provider: appCheckEnterpriseKey
+          ? new ReCaptchaEnterpriseProvider(appCheckEnterpriseKey)
+          : new ReCaptchaV3Provider(appCheckSiteKey as string),
+        isTokenAutoRefreshEnabled: true,
+      });
+    });
   }
   return app;
 }
